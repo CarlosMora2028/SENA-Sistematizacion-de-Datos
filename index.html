@@ -1,0 +1,2475 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SENA ArchiQuest 4.0 — Ruta de Sistematización de Datos (Competencia 220501114)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            sena: {
+              green: '#39A900',
+              navy: '#00324D',
+              emerald: '#10B981',
+              cyan: '#06B6D4',
+              amber: '#F59E0B',
+              dark: '#070B14',
+              card: '#0F172A',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #070B14;
+      color: #F8FAFC;
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Fondo futurista con malla sutil y resplandores institucionales */
+    .bg-cyber-grid {
+      background-image: 
+        radial-gradient(circle at 15% 15%, rgba(57, 169, 0, 0.14), transparent 35%),
+        radial-gradient(circle at 85% 25%, rgba(6, 182, 212, 0.14), transparent 35%),
+        radial-gradient(circle at 50% 85%, rgba(0, 50, 77, 0.25), transparent 45%),
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+    }
+
+    /* Glassmorphism Panels */
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.76);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.6);
+    }
+
+    .glass-panel-glow {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(57, 169, 0, 0.38);
+      box-shadow: 0 0 25px rgba(57, 169, 0, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    }
+
+    .glass-cyan-glow {
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      box-shadow: 0 0 25px rgba(6, 182, 212, 0.15);
+    }
+
+    .glass-amber-glow {
+      background: rgba(15, 23, 42, 0.86);
+      backdrop-filter: blur(16px);
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      box-shadow: 0 0 25px rgba(245, 158, 11, 0.14);
+    }
+
+    /* Scrollbar personalizado */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070B14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1E293B;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #39A900;
+    }
+
+    /* Estilos de impresión para el certificado */
+    @media print {
+      body * {
+        visibility: hidden;
+      }
+      #certificate-printable, #certificate-printable * {
+        visibility: visible;
+      }
+      #certificate-printable {
+        position: fixed;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: #0F172A !important;
+        color: #FFFFFF !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cyber-grid min-h-screen flex flex-col selection:bg-sena-green selection:text-white">
+
+  <!-- TOAST / NOTIFICACIÓN FLOTANTE (Reemplaza cualquier alert()) -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- MODAL DE BLOQUEO DE SESIÓN DUPLICADA (Control estricto 1 jugador por sesión) -->
+  <div id="duplicate-session-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-amber-glow rounded-2xl max-w-md w-full p-6 text-center space-y-4">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center text-amber-400">
+        <svg class="w-9 h-9" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
+        </svg>
+      </div>
+      <h3 class="text-xl font-extrabold text-white">Sesión Única Activa Detectada</h3>
+      <p class="text-sm text-slate-300 leading-relaxed">
+        <strong>SENA ArchiQuest 4.0</strong> opera bajo control estricto de <strong>un solo jugador por sesión</strong> para garantizar la autenticidad de la evaluación y del certificado. Ya existe una partida activa en esta sesión.
+      </p>
+      <div class="p-3 rounded-xl bg-slate-900/90 border border-slate-700 font-mono text-xs text-amber-300" id="modal-session-info">
+        Token Activo: SENA-SES-XXXX
+      </div>
+      <div class="flex flex-col sm:flex-row gap-2 pt-2">
+        <button onclick="closeDuplicateModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-sena-green hover:bg-emerald-500 text-slate-950 font-bold text-sm transition cursor-pointer">
+          Continuar Mi Sesión Actual
+        </button>
+        <button onclick="resetFullGame(true)" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-sm transition cursor-pointer">
+          Nueva Sesión (Reiniciar)
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DE CONFIRMACIÓN DE REINICIO (Sin confirm()) -->
+  <div id="reset-confirm-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="glass-panel rounded-2xl max-w-md w-full p-6 text-center space-y-4 border border-rose-500/40">
+      <div class="w-14 h-14 mx-auto rounded-2xl bg-rose-500/20 border border-rose-500/40 flex items-center justify-center text-rose-400">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+        </svg>
+      </div>
+      <h3 class="text-xl font-bold text-white">¿Iniciar Nueva Sesión de Juego?</h3>
+      <p class="text-sm text-slate-300">
+        Se reiniciarán todos tus Puntos de Experiencia (XP), insignias, retos prácticos y se generará un nuevo <strong>ID de Sesión Única</strong> para un nuevo intento individual.
+      </p>
+      <div class="flex gap-3 pt-2">
+        <button onclick="closeResetModal()" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition cursor-pointer">
+          Cancelar
+        </button>
+        <button onclick="resetFullGame(true)" class="flex-1 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-bold text-sm transition cursor-pointer">
+          Sí, Reiniciar Sesión
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- HUD SUPERIOR FIJO DEL JUGADOR (BARRA DE ESTADO EN TIEMPO REAL)        -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 glass-panel border-b border-slate-800/90">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        
+        <!-- Identidad SENA ArchiQuest -->
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sena-green to-emerald-600 flex items-center justify-center shadow-lg shadow-sena-green/25 shrink-0">
+            <svg class="w-6 h-6 text-slate-950" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" />
+            </svg>
+          </div>
+          <div>
+            <div class="flex items-center gap-2">
+              <span class="font-extrabold text-sm sm:text-base tracking-tight text-white">SENA <span class="text-sena-green">ArchiQuest</span> 4.0</span>
+              <span class="hidden md:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-ping"></span>
+                1 JUGADOR / SESIÓN
+              </span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-slate-400 font-mono">
+              <span id="hud-session-id" class="text-cyan-400 font-semibold">SENA-SES-0000</span>
+              <span>•</span>
+              <span class="hidden sm:inline">Comp. 220501114</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Nivel, Rango y Barra de XP -->
+        <div class="flex-1 min-w-[210px] max-w-md">
+          <div class="flex items-center justify-between text-xs mb-1">
+            <div class="flex items-center gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-amber-500/20 border border-amber-500/40 text-amber-300 font-bold" id="hud-level-badge">INICIO</span>
+              <span class="font-semibold text-slate-200 truncate max-w-[160px] sm:max-w-[240px]" id="hud-rank-title">Aprendiz en Formación (0/5 Fases)</span>
+            </div>
+            <span class="font-mono font-bold text-sena-green"><span id="hud-xp">0</span> / <span id="hud-max-xp">1000</span> XP</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-900 rounded-full overflow-hidden border border-slate-700/80 p-0.5">
+            <div id="hud-xp-bar" class="h-full rounded-full bg-gradient-to-r from-sena-green via-emerald-400 to-cyan-400 transition-all duration-500" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Controles Rápidos -->
+        <div class="flex items-center gap-2">
+          <div class="hidden sm:flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-slate-900/90 border border-slate-700/80 text-xs">
+            <span class="text-amber-400 font-bold" id="hud-badges-count">0</span>
+            <span class="text-slate-400">/ 5 Fases</span>
+          </div>
+
+          <select id="quick-phase-select" onchange="jumpToPhase(this.value)" aria-label="Navegar a Fase" class="bg-slate-900 border border-slate-700 text-slate-200 text-xs rounded-xl px-2.5 py-2 focus:outline-none focus:border-sena-green cursor-pointer">
+            <option value="1">Fase 1: Datos &amp; PK</option>
+            <option value="2">Fase 2: Metadatos</option>
+            <option value="3">Fase 3: XML ★</option>
+            <option value="4">Fase 4: HASH ★</option>
+            <option value="5">Fase 5: Analítica</option>
+            <option value="cert">🏆 Certificado (5/5)</option>
+          </select>
+
+          <button onclick="openResetModal()" title="Iniciar una nueva sesión limpia para otro intento" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-rose-950/60 text-slate-300 hover:text-rose-300 border border-slate-700 hover:border-rose-500/40 text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+            </svg>
+            <span class="hidden md:inline">Nueva Sesión</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- HERO SECTION — BIENVENIDA Y CONTEXTO DEL PROYECTO FORMATIVO SENA      -->
+  <!-- ===================================================================== -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 pb-4">
+    <div class="glass-panel-glow rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+      <div class="grid lg:grid-cols-12 gap-6 items-center">
+        
+        <div class="lg:col-span-8 space-y-4">
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="px-3 py-1 rounded-full text-xs font-bold bg-sena-green/20 text-sena-green border border-sena-green/40">
+              PROGRAMA: TÉCNICO EN ASISTENCIA EN ORGANIZACIÓN DE ARCHIVOS (CÓD. 134400 v2)
+            </span>
+            <span class="px-3 py-1 rounded-full text-xs font-mono bg-cyan-500/15 text-cyan-300 border border-cyan-500/30">
+              PROYECTO FORMATIVO 2562026
+            </span>
+          </div>
+
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight text-white leading-tight">
+            Domina la <span class="text-transparent bg-clip-text bg-gradient-to-r from-sena-green via-emerald-400 to-cyan-400">Sistematización de Datos Masivos</span> en Archivos Digitales
+          </h1>
+
+          <p class="text-slate-300 text-sm sm:text-base leading-relaxed max-w-3xl">
+            Asume el rol de <strong>Analista de Transformación Digital Archivística</strong> en la empresa simulada <span class="text-emerald-300 font-semibold">"Servicios Logísticos e Industriales S.A.S."</span>. Supera las <strong>5 fases</strong> con aprendizaje visual desde cero, laboratorios de prompts con IA, práctica intensiva en <strong>Índice Electrónico XML</strong> y <strong>Huella Criptográfica HASH SHA-256</strong> para obtener tu Certificado Oficial.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <button onclick="scrollToWorkspace()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sena-green to-emerald-500 hover:from-emerald-500 hover:to-sena-green text-slate-950 font-extrabold text-sm shadow-lg shadow-sena-green/25 transition flex items-center gap-2 cursor-pointer">
+              <span>Comenzar Entrenamiento</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+
+            <button onclick="testDuplicateSessionGuard()" class="px-4 py-2.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 text-slate-300 border border-slate-700 text-xs font-semibold transition flex items-center gap-2 cursor-pointer">
+              <svg class="w-4 h-4 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+              <span>Control Sesión Única Activo</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Panel Derecho: Resumen de Insignias y Estado de Sesión -->
+        <div class="lg:col-span-4">
+          <div class="p-4 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-3">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Ruta de Certificación (5/5)</span>
+              <span class="text-xs font-mono text-emerald-400" id="hero-progress-percent">0% Completado</span>
+            </div>
+            
+            <!-- Grid de 5 Medallas -->
+            <div class="grid grid-cols-5 gap-2" id="hero-badges-grid"></div>
+
+            <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-[11px] text-slate-400">
+              <span>Jugador Único Verificado</span>
+              <span class="font-mono text-cyan-400" id="hero-session-token">SENA-SES-0000</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MAPA INTERACTIVO DE FASES (SELECTOR DE NIVELES)                       -->
+  <!-- ===================================================================== -->
+  <nav id="phase-map-nav" class="max-w-7xl mx-auto px-4 sm:px-6 py-3 w-full">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5" id="phase-tabs-container"></div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- CONTENEDOR PRINCIPAL DEL ÁREA DE APRENDIZAJE / FASE ACTIVA            -->
+  <!-- ===================================================================== -->
+  <main id="workspace-main" class="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex-1 w-full"></main>
+
+  <!-- ===================================================================== -->
+  <!-- PIE DE PÁGINA INSTITUCIONAL                                           -->
+  <!-- ===================================================================== -->
+  <footer class="max-w-7xl mx-auto px-4 sm:px-6 py-6 w-full mt-8 border-t border-slate-800/80 text-xs text-slate-400 flex flex-col sm:flex-row items-center justify-between gap-3">
+    <div>
+      <strong class="text-slate-200">SENA ArchiQuest 4.0</strong> • Competencia <span class="font-mono text-sena-green">220501114</span>: Sistematizar datos masivos de acuerdo con métodos de analítica y herramientas tecnológicas.
+    </div>
+    <div class="font-mono text-[11px] text-slate-500">
+      Empresa Simulada: Servicios Logísticos e Industriales S.A.S. • Sesión Individual Protegida
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- LÓGICA DE LA APLICACIÓN GAMIFICADA (SINGLE-PLAYER + REFUERZO XML/HASH)-->
+  <!-- ===================================================================== -->
+  <script>
+    // =========================================================================
+    // 1. CONTROL ESTRICTO DE UN SOLO JUGADOR POR SESIÓN
+    // =========================================================================
+    const SESSION_KEY = 'SENA_ARCHIQUEST_ACTIVE_SESSION_V1';
+    const STATE_KEY = 'SENA_ARCHIQUEST_PLAYER_STATE_V1';
+
+    function generateSessionToken() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 6; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return `SENA-SES-${code}`;
+    }
+
+    // Inicializar o validar sesión única en sessionStorage
+    let currentSessionToken = sessionStorage.getItem(SESSION_KEY);
+    if (!currentSessionToken) {
+      currentSessionToken = generateSessionToken();
+      sessionStorage.setItem(SESSION_KEY, currentSessionToken);
+    }
+
+    // Evitar que se abra una segunda pestaña/instancia simultánea con la misma sesión activa
+    const broadcastChannel = ('BroadcastChannel' in window) ? new BroadcastChannel('sena_archiquest_single_player') : null;
+    if (broadcastChannel) {
+      broadcastChannel.postMessage({ type: 'PING_SESSION', token: currentSessionToken });
+      broadcastChannel.onmessage = (event) => {
+        if (event.data && event.data.type === 'PING_SESSION') {
+          broadcastChannel.postMessage({ type: 'PONG_ACTIVE', token: currentSessionToken });
+        } else if (event.data && event.data.type === 'PONG_ACTIVE') {
+          const modalInfo = document.getElementById('modal-session-info');
+          const modalEl = document.getElementById('duplicate-session-modal');
+          if (modalInfo) modalInfo.textContent = `Token Activo: ${currentSessionToken} (1 Jugador Bloqueado)`;
+          if (modalEl) modalEl.classList.remove('hidden');
+        }
+      };
+    }
+
+    function testDuplicateSessionGuard() {
+      document.getElementById('modal-session-info').textContent = `Token Activo: ${currentSessionToken} • Estado: EXCLUSIVO 1 JUGADOR`;
+      document.getElementById('duplicate-session-modal').classList.remove('hidden');
+    }
+
+    function closeDuplicateModal() {
+      document.getElementById('duplicate-session-modal').classList.add('hidden');
+    }
+
+    function openResetModal() {
+      document.getElementById('reset-confirm-modal').classList.remove('hidden');
+    }
+
+    function closeResetModal() {
+      document.getElementById('reset-confirm-modal').classList.add('hidden');
+    }
+
+    // =========================================================================
+    // 2. ESTADO GLOBAL DEL JUEGO Y SISTEMA DE EXPERIENCIA (XP / NIVELES)
+    // =========================================================================
+    const defaultGameState = {
+      activeTab: '1', // '1', '2', '3', '4', '5', 'cert'
+      xp: 0,
+      apprenticeName: '',
+      apprenticeFicha: '',
+      phases: {
+        1: {
+          labDone: false,
+          promptChecklist: [false, false, false],
+          promptClaimed: false,
+          quizAnswers: {},
+          quizSubmitted: false,
+          quizScore: 0
+        },
+        2: {
+          labDone: false,
+          promptChecklist: [false, false, false],
+          promptClaimed: false,
+          quizAnswers: {},
+          quizSubmitted: false,
+          quizScore: 0
+        },
+        3: {
+          labDone: false,
+          promptChecklist: [false, false, false],
+          promptClaimed: false,
+          quizAnswers: {},
+          quizSubmitted: false,
+          quizScore: 0
+        },
+        4: {
+          labDone: false,
+          promptChecklist: [false, false, false],
+          promptClaimed: false,
+          quizAnswers: {},
+          quizSubmitted: false,
+          quizScore: 0
+        },
+        5: {
+          labDone: false,
+          promptChecklist: [false, false, false],
+          promptClaimed: false,
+          quizAnswers: {},
+          quizSubmitted: false,
+          quizScore: 0
+        }
+      }
+    };
+
+    let gameState = loadState();
+
+    function loadState() {
+      try {
+        const saved = sessionStorage.getItem(STATE_KEY);
+        if (saved) {
+          const parsed = JSON.parse(saved);
+          return { ...defaultGameState, ...parsed, phases: { ...defaultGameState.phases, ...(parsed.phases || {}) } };
+        }
+      } catch (e) {
+        console.error('Error cargando estado:', e);
+      }
+      return JSON.parse(JSON.stringify(defaultGameState));
+    }
+
+    function saveState() {
+      try {
+        sessionStorage.setItem(STATE_KEY, JSON.stringify(gameState));
+      } catch (e) {
+        console.error('Error guardando estado:', e);
+      }
+    }
+
+    function resetFullGame(notify = false) {
+      currentSessionToken = generateSessionToken();
+      sessionStorage.setItem(SESSION_KEY, currentSessionToken);
+      gameState = JSON.parse(JSON.stringify(defaultGameState));
+      lab1Fixed = { 1: false, 2: false, 3: false };
+      saveState();
+      closeResetModal();
+      closeDuplicateModal();
+      updateHUD();
+      renderPhaseMap();
+      renderWorkspace();
+      if (notify) {
+        showToast(`Nueva sesión individual iniciada: ${currentSessionToken}`, 'success');
+      }
+    }
+
+    function isPhaseCompleted(phaseNum) {
+      const ph = gameState.phases[phaseNum];
+      return Boolean(ph && ph.labDone && ph.promptClaimed && ph.quizSubmitted && ph.quizScore >= 3);
+    }
+
+    // Cálculo dinámico de XP, Nivel Completado y Rango (estrictamente hasta el nivel completado, máx. Nivel 5)
+    function calculateMetrics() {
+      let totalXP = 0;
+      const completedPhasesList = [];
+
+      for (let p = 1; p <= 5; p++) {
+        const ph = gameState.phases[p];
+        if (ph.labDone) totalXP += 60;
+        if (ph.promptClaimed) totalXP += 40;
+        totalXP += (ph.quizScore || 0) * 25; // hasta 100 XP por quiz (4 preguntas x 25 XP)
+        if (isPhaseCompleted(p)) {
+          completedPhasesList.push(p);
+        }
+      }
+
+      gameState.xp = totalXP;
+      const completedPhases = completedPhasesList.length;
+
+      // El nivel alcanzado corresponde estrictamente al número de fases/niveles completados (0 a 5, nunca un nivel siguiente sin completar)
+      const level = completedPhases;
+      const rankTitles = {
+        0: 'Aprendiz en Formación (0/5 Fases)',
+        1: 'Nivel 1 • Analista de Datos Radicados',
+        2: 'Nivel 2 • Arquitecto de Metadatos ISO',
+        3: 'Nivel 3 • Especialista en Índice XML',
+        4: 'Nivel 4 • Guardián Hash SHA-256',
+        5: 'Nivel 5 • Especialista en Sistematización Archivística'
+      };
+
+      const rank = rankTitles[level] || rankTitles[0];
+
+      return {
+        totalXP,
+        maxXP: 1000,
+        level,
+        rank,
+        completedPhases,
+        completedPhasesList
+      };
+    }
+
+    // =========================================================================
+    // 3. BANCO PEDAGÓGICO COMPLETO DE LAS 5 FASES (CON REFUERZO XML & HASH)
+    // =========================================================================
+    const PHASES_DATA = {
+      1: {
+        num: 1,
+        rap: 'RAP 1 (656499)',
+        shortTitle: 'Bases de Datos y PK',
+        title: 'Fase 1: Estructuración de Bases de Datos, Depuración y Llaves Primarias',
+        levelName: 'Nivel 1 • Analista de Datos Radicados',
+        badgeName: 'Maestro de Radicación',
+        normativa: 'Acuerdo 060 de 2001 (AGN) • Administración de Comunicaciones Oficiales',
+        reinforced: false,
+        introStory: 'En "Servicios Logísticos e Industriales S.A.S." llegan más de 1.000 cartas, facturas y derechos de petición al mes. Si dos clientes envían una carta titulada "Solicitud de Información" o si se digitan fechas y nombres desordenados ("Datos Sucios"), los expedientes se cruzan y la empresa enfrenta sanciones legales.',
+        concepts: [
+          {
+            icon: 'table',
+            title: 'Tabla Relacional: Campos vs. Registros',
+            desc: 'Una base de datos documental organiza cada fila como un Registro (un documento radicado) y cada columna como un Campo o atributo (Fecha, Remitente, Asunto, Dependencia).'
+          },
+          {
+            icon: 'key',
+            title: 'Llave Primaria (Primary Key - PK)',
+            desc: 'Es el código único, consecutivo e irrepetible de cada documento (Ej: RAD-2026-00145). Jamás puede quedar vacío ni repetirse entre dos comunicaciones.'
+          },
+          {
+            icon: 'check-circle',
+            title: 'Depuración y Normalización (ISO 8601)',
+            desc: 'Eliminación de "Datos Sucios" mediante reglas técnicas: listas desplegables y formato universal de fecha ISO 8601 (AAAA-MM-DD) para evitar ambigüedades.'
+          },
+          {
+            icon: 'inbox',
+            title: 'Tipología Acuerdo 060 de 2001',
+            desc: 'Clasificación obligatoria de las comunicaciones oficiales en: Recibidas (externas que ingresan), Producidas (enviadas al exterior) e Internas (memorandos entre oficinas).'
+          }
+        ],
+        promptInfo: {
+          role: 'Especialista en Bases de Datos Documentales y Archivo del SENA',
+          context: 'Gestión de correspondencia de la empresa "Servicios Logísticos e Industriales S.A.S." bajo el Acuerdo 060 de 2001.',
+          task: 'Diseñar un diccionario de 7 columnas para Google Sheets con formato de Llave Primaria (RAD-2026-0001) y reglas de validación de datos.',
+          promptText: `Actúa como un Especialista en Bases de Datos Documentales y Gestión de Archivos del SENA.
+
+CONTEXTO: En la empresa "Servicios Logísticos e Industriales S.A.S." vamos a crear la base de datos máster de correspondencia en Google Sheets cumpliendo el Acuerdo 060 de 2001 del AGN.
+
+TAREA: Diseña una tabla estructurada con las 7 columnas esenciales para radicar comunicaciones oficiales, especificando para cada columna:
+1. Nombre exacto del campo (sin espacios, usando guion bajo).
+2. Tipo de dato (Texto, Fecha ISO AAAA-MM-DD, Lista desplegable).
+3. Ejemplo real aplicado a logística empresarial.
+4. Regla de validación para evitar errores humanos (incluyendo la Llave Primaria RAD-2026-0001).
+
+Presenta la respuesta en una tabla clara y concisa.`,
+          checklist: [
+            'Copié el prompt y lo ejecuté en Gemini, ChatGPT o Claude.',
+            'Verifiqué que la IA incluyó una Llave Primaria única (ej. Numero_Radicado) y fechas en formato AAAA-MM-DD.',
+            'Comprobé que propuso listas desplegables para Tipo de Comunicación (Recibida, Producida, Interna).'
+          ]
+        },
+        quiz: [
+          {
+            q: '1. En la base de datos de correspondencia de "Servicios Logísticos e Industriales S.A.S.", ¿cuál campo cumple técnicamente la función de Llave Primaria (Primary Key)?',
+            options: [
+              'El nombre del remitente (ej. "Carlos Gómez")',
+              'El número de radicado consecutivo único (ej. "RAD-2026-00412")',
+              'La fecha de recepción del documento (ej. "2026-11-28")',
+              'El asunto de la carta (ej. "Solicitud de factura")'
+            ],
+            correct: 1,
+            explanation: '¡Exacto! El Número de Radicado (RAD-2026-00412) es el único campo garantizado como irrepetible y obligatorio para cada documento. Dos personas pueden llamarse igual o enviar cartas el mismo día.'
+          },
+          {
+            q: '2. Un auxiliar digitó las fechas así: "28/11/26", "Nov 28" y "2026-11-28". ¿Qué principio de calidad de datos se está incumpliendo?',
+            options: [
+              'Cifrado criptográfico SHA-256',
+              'Normalización / Estandarización de formato (ISO 8601: AAAA-MM-DD)',
+              'Foliación electrónica de cierre',
+              'Principio de procedencia física'
+            ],
+            correct: 1,
+            explanation: 'La normalización obliga a que todos los registros sigan una estructura idéntica (AAAA-MM-DD) para poder ordenar cronológicamente y filtrar sin errores.'
+          },
+          {
+            q: '3. Según el Acuerdo 060 de 2001 del AGN, una carta enviada por "Servicios Logísticos S.A.S." hacia un proveedor externo se clasifica como:',
+            options: [
+              'Comunicación Interna',
+              'Comunicación Recibida',
+              'Comunicación Producida (Enviada)',
+              'Documento de apoyo sin radicado'
+            ],
+            correct: 2,
+            explanation: 'Toda comunicación oficial elaborada por la entidad y remitida hacia personas o entidades externas es una Comunicación Producida y debe llevar su consecutivo de radicación.'
+          },
+          {
+            q: '4. ¿Para qué sirve configurar "Validación de Datos" (listas desplegables) en una hoja de cálculo de archivo?',
+            options: [
+              'Para decorar la tabla con colores institucionales',
+              'Para impedir que los usuarios digiten categorías inventadas o con errores ortográficos',
+              'Para convertir automáticamente el archivo a PDF/A',
+              'Para borrar los registros antiguos cada mes'
+            ],
+            correct: 1,
+            explanation: 'La validación de datos restringe la entrada a valores controlados (ej. Gerencia, Contabilidad, Talento Humano), eliminando inconsistencias en los reportes.'
+          }
+        ]
+      },
+
+      2: {
+        num: 2,
+        rap: 'RAP 2 (656495)',
+        shortTitle: 'Metadatos ISO & Dublin Core',
+        title: 'Fase 2: Esquema de Metadatos (Dublin Core & ISO 23081)',
+        levelName: 'Nivel 2 • Arquitecto de Metadatos ISO',
+        badgeName: 'Catalogador Estándar',
+        normativa: 'Norma ISO 23081 • Estándar Internacional Dublin Core (ISO 15836)',
+        reinforced: false,
+        introStory: 'Un archivo PDF guardado sin metadatos es como una caja cerrada sin rótulo en una bodega gigante: nadie sabe qué contiene sin abrirlo. Los metadatos son "datos sobre los datos" que permiten recuperar cualquier expediente en segundos.',
+        concepts: [
+          {
+            icon: 'tag',
+            title: '¿Qué son los Metadatos Archivísticos?',
+            desc: 'Son etiquetas estructuradas que describen el contenido, contexto, autoría, fecha y estructura de un documento electrónico a lo largo de todo su ciclo vital (ISO 23081).'
+          },
+          {
+            icon: 'globe',
+            title: 'Estándar Dublin Core (15 Elementos)',
+            desc: 'Estándar internacional de interoperabilidad con etiquetas universales como dc:title (Título), dc:creator (Creador/Remitente), dc:date (Fecha), dc:subject (Palabras clave), dc:identifier (Radicado) y dc:format (PDF/XML).'
+          },
+          {
+            icon: 'book',
+            title: 'Diccionario de Metadatos Corporativo',
+            desc: 'Instrumento técnico que define el nombre de cada metadato, su etiqueta Dublin Core equivalente, tipo de dato, longitud y si es obligatorio u opcional.'
+          },
+          {
+            icon: 'form',
+            title: 'Ventanilla Virtual de Captura',
+            desc: 'Formulario digital (ej. Google Forms) conectado a la base de datos que captura metadatos limpios desde el primer segundo sin que el usuario toque la tabla máster.'
+          }
+        ],
+        promptInfo: {
+          role: 'Especialista en Catalogación Documental y Metadatos Dublin Core del SENA',
+          context: 'Implementación del esquema de metadatos bajo ISO 23081 y Dublin Core en "Servicios Logísticos e Industriales S.A.S.".',
+          task: 'Extraer automáticamente los 6 metadatos Dublin Core esenciales de una comunicación empresarial.',
+          promptText: `Actúa como un Especialista en Catalogación Documental y Metadatos Dublin Core del SENA.
+
+CONTEXTO: En la empresa "Servicios Logísticos e Industriales S.A.S." aplicamos el estándar Dublin Core (ISO 15836) e ISO 23081 para indexar nuestra correspondencia digital.
+
+TAREA: Analiza el siguiente texto de una comunicación oficial recibida y extrae sus 6 metadatos estandarizados en una tabla con las columnas [Etiqueta Dublin Core | Campo Corporativo | Valor Extraído]:
+- dc:identifier (Numero_Radicado)
+- dc:date (Fecha_ISO)
+- dc:creator (Remitente)
+- dc:title (Titulo_Normalizado)
+- dc:subject (3 Palabras_Clave)
+- dc:format (Formato_Archivo)
+
+DOCUMENTO A CATALOGAR:
+"Bogotá D.C., 15 de noviembre de 2026. Radicado externo No. RAD-2026-0891. De: Transportes Andinos S.A. Para: Servicios Logísticos e Industriales S.A.S. Asunto: Reclamación por retraso en entrega de mercancía refrigerada en bodega Zona Franca. Adjunto: Evidencia fotográfica y guía de despacho en formato PDF."`,
+          checklist: [
+            'Ejecuté el prompt en la IA y obtuve los 6 elementos Dublin Core mapeados.',
+            'Comprobé que dc:date quedó normalizado como 2026-11-15 y dc:creator como Transportes Andinos S.A.',
+            'Verifiqué que dc:subject resumió palabras clave útiles para búsquedas futuras.'
+          ]
+        },
+        quiz: [
+          {
+            q: '1. En el estándar internacional Dublin Core, ¿qué etiqueta se utiliza para identificar al autor o entidad emisora de un documento?',
+            options: [
+              'dc:format',
+              'dc:creator',
+              'dc:coverage',
+              'dc:rights'
+            ],
+            correct: 1,
+            explanation: 'dc:creator identifica la persona u organización responsable principal de haber elaborado el contenido del documento.'
+          },
+          {
+            q: '2. ¿Cuál es el objetivo principal de la norma internacional ISO 23081 en la gestión documental?',
+            options: [
+              'Regular el tamaño físico de las cajas de archivo inactivo',
+              'Establecer el marco técnico para la creación, gestión y uso de metadatos en documentos electrónicos',
+              'Definir los colores institucionales de las ventanillas únicas',
+              'Sustituir las Tablas de Retención Documental (TRD)'
+            ],
+            correct: 1,
+            explanation: 'La norma ISO 23081 es el referente mundial para gestionar metadatos archivísticos que garanticen autenticidad, fiabilidad e integridad de los documentos.'
+          },
+          {
+            q: '3. ¿Por qué se utiliza una Ventanilla Virtual (formulario web validado) en lugar de permitir que todos editen directamente la hoja máster en Google Sheets?',
+            options: [
+              'Porque Google Sheets no permite guardar más de 10 filas',
+              'Para proteger la integridad de los datos, evitar borrados accidentales y obligar a llenar los metadatos requeridos',
+              'Porque los formularios generan códigos hash automáticamente sin internet',
+              'Para evitar asignar un número de radicado'
+            ],
+            correct: 1,
+            explanation: 'La Ventanilla Virtual actúa como barrera de control: captura metadatos validados y los envía ordenadamente a la base de datos sin exponer los registros previos.'
+          },
+          {
+            q: '4. Si necesitamos registrar el código único "RAD-2026-0891" usando el esquema Dublin Core, ¿en qué elemento debemos ubicarlo?',
+            options: [
+              'dc:identifier',
+              'dc:language',
+              'dc:relation',
+              'dc:type'
+            ],
+            correct: 0,
+            explanation: 'dc:identifier es la referencia unívoca que identifica al recurso dentro de un sistema de información (como el número de radicado o código de expediente).'
+          }
+        ]
+      },
+
+      3: {
+        num: 3,
+        rap: 'RAP 3 (656498)',
+        shortTitle: 'Índice Electrónico XML ★',
+        title: 'Fase 3: Estructuración del Índice Electrónico del Expediente (XML)',
+        levelName: 'Nivel 3 • Especialista en Índice XML',
+        badgeName: 'Arquitecto XML AGN',
+        normativa: 'Acuerdo 003 de 2015 (AGN) • Guía Expedientes Electrónicos MinTIC',
+        reinforced: true,
+        reinforcementTag: 'MÓDULO REFORZADO DESDE CERO — Tema Nuevo',
+        introStory: '¡Atención Aprendiz! Este tema no lo trabajamos previamente en clase, así que aquí lo dominarás paso a paso desde cero. Según el Acuerdo 003 de 2015 del Archivo General de la Nación (AGN), una simple carpeta llena de PDFs sueltos NO es un expediente electrónico legal. Para tener validez jurídica necesita un Índice Electrónico en lenguaje XML.',
+        concepts: [
+          {
+            icon: 'folder-check',
+            title: '¿Qué es el Índice Electrónico? (Analogía)',
+            desc: 'Imagina la "Hoja de Control" o tabla de contenido inmutable de un expediente físico, pero escrita en lenguaje tecnológico estándar para que cualquier software del Estado o auditor la lea automáticamente.'
+          },
+          {
+            icon: 'code',
+            title: 'Sintaxis XML sin Miedo (Etiquetas Pareja)',
+            desc: 'XML (eXtensible Markup Language) funciona como cajas dentro de cajas. Toda etiqueta que abre <etiqueta> DEBE cerrarse exactamente igual con una barra </etiqueta>. Ejemplo: <remitente>Ana Ruiz</remitente>.'
+          },
+          {
+            icon: 'layers',
+            title: 'Jerarquía del Expediente Digital',
+            desc: 'Un XML archivístico tiene una etiqueta raíz <indice_electronico_expediente> que contiene la <cabecera_expediente> y una lista ordenada de nodos <documento_indexado>.'
+          },
+          {
+            icon: 'hash',
+            title: 'Foliación Digital Cronológica',
+            desc: 'Cada documento incorporado registra <folio_inicio> y <folio_fin> consecutivos (ej. Doc 1: folios 1 al 2; Doc 2: folios 3 al 5), impidiendo que se inserten o eliminen hojas ocultas.'
+          }
+        ],
+        promptInfo: {
+          role: 'Arquitecto de Datos y Especialista en Expedientes Digitales del SENA',
+          context: 'Estructuración del Índice Electrónico en formato XML bajo el Acuerdo 003 de 2015 del AGN para "Servicios Logísticos e Industriales S.A.S.".',
+          task: 'Transformar 3 registros de correspondencia de un expediente en un código XML limpio, bien indentado y sin errores de sintaxis.',
+          promptText: `Actúa como un Arquitecto de Datos y Especialista en Gestión de Expedientes Digitales del SENA.
+
+CONTEXTO: Estoy organizando el expediente digital "EXP-2026-014 — Reclamación Cliente María López" para la empresa "Servicios Logísticos e Industriales S.A.S." cumpliendo el Acuerdo 003 de 2015 del AGN.
+
+TAREA: Convierte los siguientes 3 documentos en un Índice Electrónico en formato XML válido y bien indentado:
+1) Radicado: RAD-2026-0101 | Fecha: 2026-11-02 | Tipo: Derecho de Petición | Páginas: 2 (Folios 1 a 2)
+2) Radicado: RAD-2026-0115 | Fecha: 2026-11-05 | Tipo: Informe Técnico Bodega | Páginas: 3 (Folios 3 a 5)
+3) Radicado: RAD-2026-0128 | Fecha: 2026-11-10 | Tipo: Respuesta Oficial | Páginas: 2 (Folios 6 a 7)
+
+REGLAS OBLIGATORIAS DE SINTAXIS XML:
+- Declaración inicial <?xml version="1.0" encoding="UTF-8"?>
+- Nodo raíz <indice_electronico_expediente> y nodo <cabecera_expediente>
+- Cada documento dentro de <documento_indexado> con etiquetas en minúscula: <radicado>, <fecha>, <tipologia>, <folio_inicio>, <folio_fin>.
+- Verifica que todas las etiquetas abran y cierren correctamente.`,
+          checklist: [
+            'Probé el prompt en Gemini, ChatGPT o Claude y obtuve un bloque de código XML.',
+            'Revisé visualmente que la etiqueta raíz <indice_electronico_expediente> cierra al final con </indice_electronico_expediente>.',
+            'Comprobé que la foliación digital es continua (1-2, 3-5, 6-7) sin saltos ni traslapes.'
+          ]
+        },
+        quiz: [
+          {
+            q: '1. Según el Acuerdo 003 de 2015 del AGN, ¿por qué una carpeta en Google Drive con 10 archivos PDF sueltos NO constituye por sí sola un expediente electrónico válido?',
+            options: [
+              'Porque Google Drive solo acepta archivos de Word',
+              'Porque carece de un Índice Electrónico estructurado (XML) que certifique el orden cronológico, la foliación digital y la integridad de los documentos',
+              'Porque los expedientes electrónicos deben imprimirse siempre en papel',
+              'Porque los archivos PDF no tienen fecha de creación'
+            ],
+            correct: 1,
+            explanation: '¡Muy bien! El Índice Electrónico (habitualmente en formato XML) es el instrumento obligatorio que vincula los documentos, fija su orden de foliación y garantiza que el expediente esté completo.'
+          },
+          {
+            q: '2. Observa esta línea de código XML: <asunto>Factura de transporte No. 450<asunto>. ¿Qué error sintáctico grave tiene?',
+            options: [
+              'No se puede escribir números dentro de XML',
+              'Falta la barra diagonal "/" en la etiqueta de cierre: debe ser </asunto>',
+              'La palabra asunto debe escribirse siempre en inglés',
+              'Falta un punto y coma al final de la línea'
+            ],
+            correct: 1,
+            explanation: 'En XML toda etiqueta de apertura <asunto> exige una etiqueta de cierre con barra inclinada </asunto>. Sin esa barra, el archivo XML queda corrupto y ningún sistema lo puede leer.'
+          },
+          {
+            q: '3. En XML, ¿las etiquetas <Fecha_Documento> y <fecha_documento> se consideran iguales?',
+            options: [
+              'Sí, XML ignora mayúsculas y minúsculas',
+              'No, XML es estrictamente sensible a mayúsculas y minúsculas (Case-Sensitive); abrir con una y cerrar con otra genera error',
+              'Solo son iguales si llevan tilde',
+              'Depende del navegador web que se utilice'
+            ],
+            correct: 1,
+            explanation: 'XML distingue estrictamente entre mayúsculas y minúsculas. Por buena práctica archivística, todas las etiquetas deben escribirse en minúsculas uniformes.'
+          },
+          {
+            q: '4. Si el Documento 1 de un expediente ocupa los folios 1 al 3, y el Documento 2 tiene 4 páginas, ¿cuál debe ser la foliación digital del Documento 2 en el Índice XML?',
+            options: [
+              '<folio_inicio>1</folio_inicio> y <folio_fin>4</folio_fin>',
+              '<folio_inicio>4</folio_inicio> y <folio_fin>7</folio_fin>',
+              '<folio_inicio>3</folio_inicio> y <folio_fin>7</folio_fin>',
+              '<folio_inicio>5</folio_inicio> y <folio_fin>8</folio_fin>'
+            ],
+            correct: 1,
+            explanation: 'La foliación digital es consecutiva y acumulativa: si el documento anterior terminó en el folio 3, el siguiente inicia en el folio 4 y suma sus 4 páginas (4, 5, 6, 7), terminando en el folio 7.'
+          }
+        ]
+      },
+
+      4: {
+        num: 4,
+        rap: 'RAP 4 (656496)',
+        shortTitle: 'Huella HASH SHA-256 ★',
+        title: 'Fase 4: Seguridad, Autenticidad e Inmutabilidad (Huella Digital HASH SHA-256)',
+        levelName: 'Nivel 4 • Guardián Hash SHA-256',
+        badgeName: 'Auditor Criptográfico',
+        normativa: 'Ley 527 de 1999 • Principio de Integridad y No Repudio',
+        reinforced: true,
+        reinforcementTag: 'MÓDULO REFORZADO DESDE CERO — Laboratorio Criptográfico',
+        introStory: '¡Segundo Módulo Reforzado desde Cero! Imagina que en un juicio o auditoría un cliente afirma que alguien alteró una cifra o una palabra en una carta radicada hace meses. En el mundo digital no existe lacre de cera roja: usamos la Huella Digital Criptográfica HASH SHA-256 para demostrar matemáticamente que el documento jamás ha sido tocado.',
+        concepts: [
+          {
+            icon: 'fingerprint',
+            title: '¿Qué es un HASH SHA-256? ("ADN Digital")',
+            desc: 'Es una función matemática que procesa cualquier texto o archivo (un PDF, una fila de Sheets o un XML) y produce una cadena única de exactamente 64 caracteres hexadecimales (0-9 y A-F).'
+          },
+          {
+            icon: 'zap',
+            title: 'Efecto Avalancha (Sensibilidad Extrema)',
+            desc: 'Si cambias una sola letra, un espacio o un número (ej. cambiar "$1.000" por "$1.001"), el código HASH SHA-256 cambia por completo de principio a fin, delatando la alteración al instante.'
+          },
+          {
+            icon: 'lock',
+            title: 'Función Unidireccional (No Reversible)',
+            desc: 'El HASH NO es un cifrado con contraseña: es imposible reconstruir el documento original a partir del código de 64 caracteres. Solo sirve para verificar identidad e integridad.'
+          },
+          {
+            icon: 'shield',
+            title: 'Validez Jurídica — Ley 527 de 1999',
+            desc: 'En Colombia, la Ley 527 de 1999 establece que un mensaje de datos tiene pleno valor probatorio si se garantiza su integridad (que haya permanecido completo e inalterado desde su generación).'
+          }
+        ],
+        promptInfo: {
+          role: 'Especialista en Ciberseguridad y Criptografía de Archivos del SENA',
+          context: 'Automatización de Huella Digital HASH SHA-256 en Google Sheets mediante Google Apps Script para "Servicios Logísticos e Industriales S.A.S." bajo la Ley 527 de 1999.',
+          task: 'Generar la función generarHuellaSHA256() en Apps Script y explicar cómo auditar la integridad documental.',
+          promptText: `Actúa como un Especialista en Ciberseguridad y Criptografía de Archivos del SENA.
+
+CONTEXTO: Tengo una hoja de cálculo en Google Sheets llamada 'Correspondencia_Master' con el control de correspondencia de 'Servicios Logísticos e Industriales S.A.S.'. Para dar cumplimiento a la Ley 527 de 1999 sobre inmutabilidad de mensajes de datos, necesito generar automáticamente una huella digital HASH SHA-256 para cada registro guardado.
+
+TAREA: Escribe una función completa en Google Apps Script llamada 'generarHuellaSHA256()' que:
+1. Recorra las filas desde la Fila 2 en la hoja 'Correspondencia_Master'.
+2. Concatene Radicado + Fecha + Remitente + Asunto.
+3. Calcule el HASH SHA-256 usando Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, cadena).
+4. Convierta el resultado a una cadena hexadecimal de 64 caracteres en mayúsculas y la escriba en la Columna 7 ('HASH_SHA256_Integridad').
+
+Agrega una breve explicación de 3 renglones sobre cómo probar en Sheets que si se modifica una letra, el HASH cambia totalmente.`,
+          checklist: [
+            'Ejecuté el prompt en la IA y obtuve el código Google Apps Script con Utilities.computeDigest.',
+            'Comprendí cómo la función convierte los bytes a 64 caracteres hexadecimales en mayúsculas.',
+            'Probé en el Simulador Criptográfico de arriba cómo cambiar un solo carácter transforma los 64 dígitos.'
+          ]
+        },
+        quiz: [
+          {
+            q: '1. ¿Cuál es la longitud exacta de una huella digital generada con el algoritmo criptográfico SHA-256?',
+            options: [
+              '16 caracteres numéricos',
+              '64 caracteres hexadecimales (combinación de números 0-9 y letras A-F)',
+              'Depende de cuántas páginas tenga el archivo PDF',
+              '128 palabras clave'
+            ],
+            correct: 1,
+            explanation: '¡Correcto! Sin importar si calculas el SHA-256 de una palabra o de un expediente de 500 páginas, la huella resultante siempre tiene exactamente 64 caracteres hexadecimales (256 bits).'
+          },
+          {
+            q: '2. Un auditor nota que en una fila de correspondencia alguien cambió "Pago pendiente" por "Pago aprobado" (solo cambió una palabra). ¿Qué sucede con el HASH SHA-256?',
+            options: [
+              'Solo cambian las últimas 4 letras del código Hash',
+              'El Hash no cambia porque es el mismo número de radicado',
+              'Por el Efecto Avalancha, los 64 caracteres del Hash cambian drásticamente, alertando que el registro fue alterado',
+              'El archivo se borra automáticamente'
+            ],
+            correct: 2,
+            explanation: 'El Efecto Avalancha es la propiedad clave de SHA-256: la más mínima variación (incluso un espacio en blanco o una mayúscula) produce una huella totalmente distinta.'
+          },
+          {
+            q: '3. Si un atacante intercepta el código HASH SHA-256 de un contrato confidencial, ¿puede usar una fórmula matemática para descifrar y leer el texto del contrato?',
+            options: [
+              'Sí, usando Google Sheets',
+              'No, porque SHA-256 es una función criptográfica unidireccional (no reversible)',
+              'Sí, si conoce la fecha en que se creó el archivo',
+              'Solo si el archivo está en formato XML'
+            ],
+            correct: 1,
+            explanation: 'A diferencia del cifrado con clave, un algoritmo Hash es de una sola vía: resume los datos en una huella única, pero es matemáticamente imposible revertirlo para obtener el texto original.'
+          },
+          {
+            q: '4. ¿Qué norma colombiana respalda la validez jurídica y probatoria de los mensajes de datos cuando se demuestra su integridad mediante mecanismos como el HASH?',
+            options: [
+              'Ley 100 de 1993',
+              'Ley 527 de 1999 (Ley de Comercio Electrónico y Mensajes de Datos)',
+              'Código de Tránsito Terrestre',
+              'Acuerdo 001 de 1920'
+            ],
+            correct: 1,
+            explanation: 'La Ley 527 de 1999 regula en Colombia los mensajes de datos, la firma digital y exige garantizar la integridad (no alteración) para que un documento electrónico tenga plena fuerza probatoria.'
+          }
+        ]
+      },
+
+      5: {
+        num: 5,
+        rap: 'RAP 5 (656497) / AP4',
+        shortTitle: 'Analítica Archivística 4.0',
+        title: 'Fase 5: Analítica de Datos Masivos y Tableros de Control (Dashboards)',
+        levelName: 'Nivel 5 • Especialista en Sistematización Archivística',
+        badgeName: 'Estratega ArchiQuest 4.0',
+        normativa: 'Sistematización y Analítica de Datos • Trazabilidad Integral SENA',
+        reinforced: false,
+        introStory: '¡Has llegado a la fase cumbre! La Gerencia de "Servicios Logísticos e Industriales S.A.S." necesita tomar decisiones basadas en datos: ¿Qué dependencia tiene más derechos de petición vencidos? ¿Qué porcentaje de expedientes ya cuenta con Índice XML y sello SHA-256? Aquí integras toda la ruta.',
+        concepts: [
+          {
+            icon: 'chart',
+            title: 'De Datos Crudos a Indicadores (KPIs)',
+            desc: 'Los KPIs archivísticos miden el desempeño real: Tasa de Oportunidad en Respuesta PQRSD, Volumen por Tipología Documental y Porcentaje de Expedientes Inmutables.'
+          },
+          {
+            icon: 'filter',
+            title: 'Tablas Dinámicas y Segmentación',
+            desc: 'Permiten cruzar miles de registros radicados por mes, dependencia destino y estado del trámite (Abierto, En Proceso, Cerrado) en segundos.'
+          },
+          {
+            icon: 'cpu',
+            title: 'Flujo Completo de Transformación Digital',
+            desc: '1. Captura validada (PK) → 2. Metadatos ISO/Dublin Core → 3. Empaquetado en Índice XML → 4. Sellado HASH SHA-256 → 5. Visualización Gerencial.'
+          },
+          {
+            icon: 'award',
+            title: 'Trazabilidad y Auditoría Continua',
+            desc: 'Un sistema sistematizado permite auditar cualquier expediente desde su radicación hasta su disposición final según las Tablas de Retención Documental (TRD).'
+          }
+        ],
+        promptInfo: {
+          role: 'Analista Senior de Datos Archivísticos y Business Intelligence del SENA',
+          context: 'Presentación de resultados gerenciales del Sistema de Correspondencia de "Servicios Logísticos e Industriales S.A.S.".',
+          task: 'Generar recomendaciones ejecutivas a partir de métricas mensuales de correspondencia y cumplimiento de tiempos.',
+          promptText: `Actúa como un Analista Senior de Datos Archivísticos del SENA.
+
+CONTEXTO: Presentarás el informe mensual de gestión documental a la Gerencia de "Servicios Logísticos e Industriales S.A.S." con los siguientes datos consolidados de 400 comunicaciones:
+- Facturas de Proveedores: 180 (98% tramitadas a tiempo)
+- Derechos de Petición y Reclamos: 120 (72% a tiempo, 28% con retraso en el área de Operaciones)
+- Memorandos Internos: 100 (100% tramitados)
+- Expedientes con Índice XML y Hash SHA-256 activo: 95%
+
+TAREA:
+1. Identifica el principal cuello de botella operativo en la empresa.
+2. Propón 2 acciones concretas de mejora apoyadas en automatización y alertas tempranas.
+3. Redacta un resumen ejecutivo de 3 líneas para la Gerencia.`,
+          checklist: [
+            'Ejecuté el prompt de analítica ejecutiva en mi IA preferida.',
+            'Verifiqué que la IA detectó el 28% de retraso en Derechos de Petición del área de Operaciones.',
+            'Revisé las propuestas de mejora basadas en los datos consolidados.'
+          ]
+        },
+        quiz: [
+          {
+            q: '1. Al analizar el Dashboard mensual de "Servicios Logísticos e Industriales S.A.S.", observas que el 28% de los Derechos de Petición en Operaciones superan el tiempo legal de respuesta. ¿Qué decisión archivística y administrativa debes recomendar?',
+            options: [
+              'Eliminar los registros atrasados de la hoja de cálculo',
+              'Implementar alertas automáticas de vencimiento por fecha de radicación y redistribuir cargas en Operaciones',
+              'Dejar de radicar los derechos de petición que lleguen los viernes',
+              'Cambiar el formato de fecha a texto libre'
+            ],
+            correct: 1,
+            explanation: 'La analítica de datos sirve para anticipar riesgos legales: las alertas basadas en la fecha de radicación permiten atender los PQRSD antes de que venzan los términos de ley.'
+          },
+          {
+            q: '2. ¿Cuál es la secuencia lógica correcta del flujo de sistematización documental que has recorrido en ArchiQuest 4.0?',
+            options: [
+              'Hash SHA-256 → Borrar metadatos → Crear tabla sin radicado',
+              'Captura con Llave Primaria → Catalogación con Metadatos → Estructuración Índice XML → Sellado Hash SHA-256 → Analítica en Dashboard',
+              'Dashboard → Imprimir cartas → Escanear sin nombre',
+              'Índice XML → Inventar fechas → Eliminar radicados duplicados'
+            ],
+            correct: 1,
+            explanation: '¡Exacto! Primero se captura el dato único (PK), luego se describe (Metadatos), se estructura el expediente (XML), se blinda su integridad (SHA-256) y finalmente se analiza (Dashboard).'
+          },
+          {
+            q: '3. ¿Qué ventaja ofrece contar con un Índice XML y un registro de Hash SHA-256 al momento de realizar una transferencia documental primaria?',
+            options: [
+              'Permite transferir expedientes completos, ordenados, foliados y con prueba matemática de que no fueron alterados',
+              'Hace que los archivos ocupen 10 veces más espacio en disco',
+              'Evita tener que aplicar las Tablas de Retención Documental',
+              'Permite modificar las fechas de radicación antiguas'
+            ],
+            correct: 0,
+            explanation: 'La combinación de metadatos, índice XML y huella SHA-256 asegura transferencias electrónicas íntegras, verificables y conformes con la normativa del AGN.'
+          },
+          {
+            q: '4. Como Técnico en Asistencia en Organización de Archivos, ¿cuál es el rol principal de herramientas de IA como Gemini, ChatGPT o Claude en tu labor?',
+            options: [
+              'Reemplazar por completo la normativa archivística colombiana',
+              'Actuar como copiloto técnico para depurar datos, mapear metadatos, estructurar esquemas XML y analizar indicadores bajo supervisión humana',
+              'Inventar números de radicado aleatorios sin control',
+              'Firmar legalmente contratos sin autorización'
+            ],
+            correct: 1,
+            explanation: 'La IA potencia tu productividad como copiloto técnico, pero el criterio archivístico, la validación normativa y la auditoría de calidad siempre dependen del aprendiz/técnico.'
+          }
+        ]
+      }
+    };
+
+    // =========================================================================
+    // 4. ICONOS SVG NÍTIDOS PARA CONCEPTOS Y MEDALLAS
+    // =========================================================================
+    function getConceptIcon(type) {
+      const icons = {
+        'table': '<svg class="w-6 h-6 text-sena-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M3 14h18m-9-4v8m-7 0h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>',
+        'key': '<svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/></svg>',
+        'check-circle': '<svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>',
+        'inbox': '<svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 13V6a2 2 0 00-2-2H6a2 2 0 00-2 2v7m16 0v5a2 2 0 01-2 2H6a2 2 0 01-2-2v-5m16 0h-2.586a1 1 0 00-.707.293l-2.414 2.414a1 1 0 01-.707.293h-3.172a1 1 0 01-.707-.293l-2.414-2.414A1 1 0 006.586 13H4"/></svg>',
+        'tag': '<svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>',
+        'globe': '<svg class="w-6 h-6 text-sena-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9a9 9 0 019-9"/></svg>',
+        'book': '<svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>',
+        'form': '<svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>',
+        'folder-check': '<svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 13h6m-3-3v6m-9 1V7a2 2 0 012-2h6l2 2h6a2 2 0 012 2v8a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>',
+        'code': '<svg class="w-6 h-6 text-sena-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>',
+        'layers': '<svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>',
+        'hash': '<svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 20l4-16m2 16l4-16M6 9h14M4 15h14"/></svg>',
+        'fingerprint': '<svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 008 11a4 4 0 118 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0015.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 008 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/></svg>',
+        'zap': '<svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>',
+        'lock': '<svg class="w-6 h-6 text-sena-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>',
+        'shield': '<svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>',
+        'chart': '<svg class="w-6 h-6 text-sena-green" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>',
+        'filter': '<svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z"/></svg>',
+        'cpu': '<svg class="w-6 h-6 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>',
+        'award': '<svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"/></svg>'
+      };
+      return icons[type] || icons['code'];
+    }
+
+    // =========================================================================
+    // 5. ACTUALIZACIÓN DEL HUD Y NAVEGACIÓN DE FASES
+    // =========================================================================
+    function updateHUD() {
+      const m = calculateMetrics();
+      document.getElementById('hud-session-id').textContent = currentSessionToken;
+      document.getElementById('hero-session-token').textContent = currentSessionToken;
+      document.getElementById('hud-level-badge').textContent = m.level === 0 ? 'INICIO' : `NIVEL ${m.level}`;
+      document.getElementById('hud-rank-title').textContent = m.rank;
+      document.getElementById('hud-xp').textContent = m.totalXP;
+      document.getElementById('hud-max-xp').textContent = m.maxXP;
+      
+      const pct = Math.min(100, Math.round((m.totalXP / m.maxXP) * 100));
+      document.getElementById('hud-xp-bar').style.width = `${pct}%`;
+      document.getElementById('hud-badges-count').textContent = m.completedPhases;
+      document.getElementById('hero-progress-percent').textContent = `${Math.round((m.completedPhases / 5) * 100)}% Completado`;
+
+      const selectEl = document.getElementById('quick-phase-select');
+      if (selectEl) selectEl.value = gameState.activeTab;
+
+      // Renderizar cuadrícula de 5 medallas en Hero
+      const badgesGrid = document.getElementById('hero-badges-grid');
+      if (badgesGrid) {
+        let html = '';
+        for (let i = 1; i <= 5; i++) {
+          const done = isPhaseCompleted(i);
+          html += `
+            <button onclick="jumpToPhase('${i}')" title="Fase ${i}: ${PHASES_DATA[i].shortTitle}" class="p-2 rounded-xl border text-center transition cursor-pointer ${
+              done
+                ? 'bg-amber-500/20 border-amber-400/60 text-amber-300 shadow-md shadow-amber-500/10'
+                : 'bg-slate-950/80 border-slate-800 text-slate-500 hover:border-slate-600'
+            }">
+              <div class="text-xs font-extrabold">F${i}</div>
+              <div class="text-[10px] mt-0.5">${done ? '★' : '○'}</div>
+            </button>
+          `;
+        }
+        badgesGrid.innerHTML = html;
+      }
+    }
+
+    function renderPhaseMap() {
+      const container = document.getElementById('phase-tabs-container');
+      let html = '';
+
+      for (let i = 1; i <= 5; i++) {
+        const p = PHASES_DATA[i];
+        const isActive = gameState.activeTab === String(i);
+        const isDone = isPhaseCompleted(i);
+
+        let borderClass = 'border-slate-800 bg-slate-900/75 text-slate-300 hover:border-slate-600';
+        if (isActive) {
+          borderClass = p.reinforced
+            ? 'border-cyan-400 bg-cyan-950/50 text-white shadow-lg shadow-cyan-500/15'
+            : 'border-sena-green bg-emerald-950/50 text-white shadow-lg shadow-sena-green/15';
+        } else if (isDone) {
+          borderClass = 'border-emerald-500/40 bg-slate-900/90 text-emerald-300';
+        }
+
+        html += `
+          <button onclick="jumpToPhase('${i}')" class="p-3 rounded-2xl border text-left transition flex flex-col justify-between cursor-pointer relative overflow-hidden ${borderClass}">
+            <div class="flex items-center justify-between w-full mb-1">
+              <span class="text-[11px] font-mono font-bold ${p.reinforced ? 'text-cyan-400' : 'text-sena-green'}">FASE ${i}</span>
+              ${isDone
+                ? '<span class="px-1.5 py-0.5 rounded bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">✓ LISTA</span>'
+                : (p.reinforced ? '<span class="px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 text-[10px] font-bold">REFUERZO</span>' : '<span class="text-[10px] text-slate-500">200 XP</span>')
+              }
+            </div>
+            <div class="text-xs sm:text-sm font-bold leading-snug line-clamp-1">${p.shortTitle}</div>
+          </button>
+        `;
+      }
+
+      // Pestaña 6: Certificado Final (Bloqueado hasta 5/5)
+      const isCertActive = gameState.activeTab === 'cert';
+      const { completedPhases } = calculateMetrics();
+      const allDone = completedPhases === 5;
+
+      html += `
+        <button onclick="jumpToPhase('cert')" class="p-3 rounded-2xl border text-left transition flex flex-col justify-between cursor-pointer ${
+          isCertActive
+            ? 'border-amber-400 bg-amber-950/40 text-white shadow-lg shadow-amber-500/20'
+            : (allDone ? 'border-amber-500/50 bg-slate-900/90 text-amber-300 animate-pulse' : 'border-slate-800 bg-slate-900/75 text-slate-400 hover:border-slate-600')
+        }">
+          <div class="flex items-center justify-between w-full mb-1">
+            <span class="text-[11px] font-mono font-bold text-amber-400">DIPLOMA</span>
+            <span class="text-[10px] font-bold ${allDone ? 'text-amber-300' : 'text-slate-500'}">${completedPhases}/5</span>
+          </div>
+          <div class="text-xs sm:text-sm font-bold leading-snug">${allDone ? '🏆 Certificado' : '🔒 Certificado'}</div>
+        </button>
+      `;
+
+      container.innerHTML = html;
+    }
+
+    function jumpToPhase(tabId) {
+      gameState.activeTab = String(tabId);
+      saveState();
+      updateHUD();
+      renderPhaseMap();
+      renderWorkspace();
+    }
+
+    function scrollToWorkspace() {
+      document.getElementById('phase-map-nav').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // =========================================================================
+    // 6. RENDERIZADO DEL ÁREA DE TRABAJO POR FASE (ETAPAS A, B, C + LABS)
+    // =========================================================================
+    function renderWorkspace() {
+      const main = document.getElementById('workspace-main');
+      if (gameState.activeTab === 'cert') {
+        renderCertificateView(main);
+        return;
+      }
+
+      const pNum = parseInt(gameState.activeTab, 10);
+      const data = PHASES_DATA[pNum];
+      const state = gameState.phases[pNum];
+
+      main.innerHTML = `
+        <div class="space-y-8">
+          <!-- ENCABEZADO DE LA FASE -->
+          <div class="${data.reinforced ? 'glass-cyan-glow' : 'glass-panel-glow'} rounded-3xl p-6 sm:p-8">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-3">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-slate-950 text-sena-green border border-sena-green/40">
+                  ${data.levelName}
+                </span>
+                <span class="px-3 py-1 rounded-full text-xs font-mono bg-slate-900 text-slate-300 border border-slate-700">
+                  ${data.rap}
+                </span>
+                ${data.reinforced ? `
+                  <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-cyan-500/20 text-cyan-300 border border-cyan-400/50 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-cyan-400 animate-ping"></span>
+                    ${data.reinforcementTag}
+                  </span>
+                ` : ''}
+              </div>
+              <span class="text-xs font-mono text-slate-400">${data.normativa}</span>
+            </div>
+
+            <h2 class="text-2xl sm:text-3xl font-black text-white mb-3">${data.title}</h2>
+            <p class="text-slate-300 text-sm sm:text-base leading-relaxed bg-slate-950/60 p-4 rounded-2xl border border-slate-800/90">
+              <strong class="text-emerald-400">Caso Empresarial (Servicios Logísticos e Industriales S.A.S.):</strong> ${data.introStory}
+            </p>
+          </div>
+
+          <!-- =============================================================== -->
+          <!-- ETAPA A: APRENDE Y VISUALIZA (CONCEPTOS CLAVE + LAB INTERACTIVO)-->
+          <!-- =============================================================== -->
+          <section class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-sena-green">Etapa A • Fundamentación Visual</span>
+                <h3 class="text-xl font-extrabold text-white">Aprende y Visualiza los Conceptos Clave</h3>
+              </div>
+              <span class="px-3 py-1 rounded-xl text-xs font-bold ${state.labDone ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-300'}">
+                ${state.labDone ? '✓ Laboratorio Completado (+60 XP)' : 'Laboratorio Práctico: +60 XP'}
+              </span>
+            </div>
+
+            <!-- Tarjetas Conceptuales -->
+            <div class="grid md:grid-cols-2 gap-4">
+              ${data.concepts.map(c => `
+                <div class="p-5 rounded-2xl bg-slate-900/85 border border-slate-800 hover:border-slate-700 transition flex items-start gap-4">
+                  <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 shrink-0">
+                    ${getConceptIcon(c.icon)}
+                  </div>
+                  <div>
+                    <h4 class="font-bold text-white text-base mb-1">${c.title}</h4>
+                    <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">${c.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+
+            <!-- SIMULADOR / LABORATORIO INTERACTIVO ESPECÍFICO DE LA FASE -->
+            <div class="pt-2" id="phase-interactive-lab">
+              ${renderInteractiveLabHTML(pNum)}
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- ETAPA B: LABORATORIO DE PROMPTS CON IA (CHATGPT, GEMINI, CLAUDE)-->
+          <!-- =============================================================== -->
+          <section class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-cyan-400">Etapa B • Copiloto de Inteligencia Artificial</span>
+                <h3 class="text-xl font-extrabold text-white">Laboratorio de Prompts con IA (Gemini, ChatGPT, Claude)</h3>
+              </div>
+              <span class="px-3 py-1 rounded-xl text-xs font-bold ${state.promptClaimed ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-300'}">
+                ${state.promptClaimed ? '✓ Auditoría IA Validada (+40 XP)' : 'Validación IA: +40 XP'}
+              </span>
+            </div>
+
+            <div class="grid lg:grid-cols-12 gap-6 items-start">
+              <!-- Prompt Estructurado para Copiar -->
+              <div class="lg:col-span-7 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2">
+                  <span class="text-xs font-semibold text-slate-300">1. Copia este Prompt Profesional (Rol + Contexto + Tarea + Reglas):</span>
+                  <button onclick="copyPhasePrompt(${pNum})" class="px-3.5 py-1.5 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition flex items-center gap-1.5 cursor-pointer shadow-md shadow-cyan-500/20">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                    <span>Copiar Prompt</span>
+                  </button>
+                </div>
+
+                <textarea id="prompt-text-${pNum}" readonly rows="11" class="w-full p-4 rounded-2xl bg-slate-950 border border-slate-700 font-mono text-xs text-emerald-300 leading-relaxed focus:outline-none focus:border-cyan-400 resize-none">${data.promptInfo.promptText}</textarea>
+
+                <!-- Enlaces directos a plataformas IA -->
+                <div class="flex flex-wrap items-center gap-2 pt-1">
+                  <span class="text-xs text-slate-400 mr-1">2. Ábrelo en tu IA favorita:</span>
+                  <a href="https://gemini.google.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white transition inline-flex items-center gap-1.5">
+                    <span>Abrir Gemini</span>
+                    <svg class="w-3.5 h-3.5 text-cyan-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  </a>
+                  <a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white transition inline-flex items-center gap-1.5">
+                    <span>Abrir ChatGPT</span>
+                    <svg class="w-3.5 h-3.5 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  </a>
+                  <a href="https://claude.ai/" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600 text-xs font-semibold text-white transition inline-flex items-center gap-1.5">
+                    <span>Abrir Claude</span>
+                    <svg class="w-3.5 h-3.5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                  </a>
+                </div>
+              </div>
+
+              <!-- Lista de Verificación de Resultados de IA -->
+              <div class="lg:col-span-5 p-5 rounded-2xl bg-slate-900/90 border border-slate-800 space-y-4">
+                <h4 class="font-bold text-white text-sm flex items-center gap-2">
+                  <span class="w-6 h-6 rounded-lg bg-cyan-500/20 text-cyan-400 flex items-center justify-center font-mono text-xs">3</span>
+                  <span>Evalúa los Resultados Obtenidos en la IA</span>
+                </h4>
+                <p class="text-xs text-slate-400">
+                  Después de ejecutar el prompt en la IA, audita la respuesta marcando cada criterio de calidad archivística:
+                </p>
+
+                <div class="space-y-2.5">
+                  ${data.promptInfo.checklist.map((item, idx) => `
+                    <label class="flex items-start gap-3 p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/40 cursor-pointer transition">
+                      <input type="checkbox" onchange="togglePromptCheck(${pNum}, ${idx}, this.checked)" ${state.promptChecklist[idx] ? 'checked' : ''} class="mt-0.5 w-4 h-4 accent-sena-green rounded cursor-pointer" />
+                      <span class="text-xs text-slate-200 leading-relaxed">${item}</span>
+                    </label>
+                  `).join('')}
+                </div>
+
+                <button onclick="claimPromptXP(${pNum})" ${state.promptClaimed ? 'disabled' : ''} class="w-full py-2.5 px-4 rounded-xl font-bold text-xs transition cursor-pointer ${
+                  state.promptClaimed
+                    ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40 cursor-default'
+                    : 'bg-gradient-to-r from-cyan-500 to-emerald-500 hover:opacity-95 text-slate-950 shadow-lg shadow-cyan-500/20'
+                }">
+                  ${state.promptClaimed ? '✓ Resultados de IA Verificados (+40 XP)' : 'Confirmar Auditoría IA y Reclamar +40 XP'}
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- =============================================================== -->
+          <!-- ETAPA C: VERIFICACIÓN Y EVALUACIÓN DE CONOCIMIENTOS Y DESTREZAS -->
+          <!-- =============================================================== -->
+          <section class="glass-panel rounded-3xl p-6 sm:p-8 space-y-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-800 pb-4">
+              <div>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-400">Etapa C • Evaluación Formativa con Retroalimentación</span>
+                <h3 class="text-xl font-extrabold text-white">Verificación de Conocimientos y Destrezas</h3>
+              </div>
+              <span class="px-3 py-1 rounded-xl text-xs font-bold ${state.quizSubmitted && state.quizScore >= 3 ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40' : 'bg-slate-800 text-slate-300'}">
+                ${state.quizSubmitted ? `Resultado: ${state.quizScore}/4 Aciertos (+${state.quizScore * 25} XP)` : 'Hasta +100 XP (25 XP c/u)'}
+              </span>
+            </div>
+
+            <div class="space-y-5">
+              ${data.quiz.map((qItem, qIdx) => {
+                const selected = state.quizAnswers[qIdx];
+                const isSubmitted = state.quizSubmitted;
+                const isCorrect = selected === qItem.correct;
+
+                return `
+                  <div class="p-5 rounded-2xl bg-slate-900/85 border ${
+                    !isSubmitted ? 'border-slate-800' : (isCorrect ? 'border-emerald-500/50' : 'border-rose-500/50')
+                  } space-y-3">
+                    <p class="font-bold text-sm sm:text-base text-white">${qItem.q}</p>
+                    <div class="grid sm:grid-cols-2 gap-2.5">
+                      ${qItem.options.map((opt, oIdx) => {
+                        let btnStyle = 'bg-slate-950/90 border-slate-800 text-slate-300 hover:border-slate-600';
+                        if (selected === oIdx && !isSubmitted) {
+                          btnStyle = 'bg-cyan-500/20 border-cyan-400 text-white font-semibold';
+                        } else if (isSubmitted) {
+                          if (oIdx === qItem.correct) {
+                            btnStyle = 'bg-emerald-500/20 border-emerald-400 text-emerald-200 font-semibold';
+                          } else if (selected === oIdx && oIdx !== qItem.correct) {
+                            btnStyle = 'bg-rose-500/20 border-rose-400 text-rose-200';
+                          }
+                        }
+
+                        return `
+                          <button onclick="selectQuizOption(${pNum}, ${qIdx}, ${oIdx})" class="p-3 rounded-xl border text-left text-xs sm:text-sm transition cursor-pointer flex items-start gap-2.5 ${btnStyle}">
+                            <span class="font-mono font-bold text-xs mt-0.5">${['A', 'B', 'C', 'D'][oIdx]}.</span>
+                            <span>${opt}</span>
+                          </button>
+                        `;
+                      }).join('')}
+                    </div>
+
+                    ${isSubmitted ? `
+                      <div class="p-3.5 rounded-xl text-xs leading-relaxed ${
+                        isCorrect
+                          ? 'bg-emerald-950/60 border border-emerald-500/40 text-emerald-200'
+                          : 'bg-amber-950/60 border border-amber-500/40 text-amber-200'
+                      }">
+                        <strong>${isCorrect ? '✓ ¡Correcto!' : '💡 Retroalimentación Pedagógica:'}</strong> ${qItem.explanation}
+                      </div>
+                    ` : ''}
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Botones de Acción de la Evaluación -->
+            <div class="flex flex-wrap items-center justify-between gap-4 pt-2">
+              <div class="flex flex-wrap gap-3">
+                <button onclick="submitPhaseQuiz(${pNum})" class="px-6 py-3 rounded-xl bg-gradient-to-r from-sena-green to-emerald-500 hover:opacity-95 text-slate-950 font-extrabold text-sm shadow-lg shadow-sena-green/25 transition cursor-pointer">
+                  ${state.quizSubmitted ? 'Re-evaluar Respuestas' : 'Calificar Evaluación de Fase'}
+                </button>
+                ${state.quizSubmitted ? `
+                  <button onclick="retryPhaseQuiz(${pNum})" class="px-4 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600 font-semibold text-xs transition cursor-pointer">
+                    Reforzar e Intentar de Nuevo
+                  </button>
+                ` : ''}
+              </div>
+
+              ${pNum < 5 ? `
+                <button onclick="jumpToPhase('${pNum + 1}')" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-bold text-sm transition cursor-pointer flex items-center gap-2">
+                  <span>Siguiente: Fase ${pNum + 1}</span>
+                  <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+                </button>
+              ` : `
+                <button onclick="jumpToPhase('cert')" class="px-6 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 text-slate-950 font-extrabold text-sm shadow-lg shadow-amber-500/25 transition cursor-pointer flex items-center gap-2">
+                  <span>🏆 Ir a Generar Mi Certificado</span>
+                </button>
+              `}
+            </div>
+          </section>
+        </div>
+      `;
+
+      // Si estamos en Fase 4, inicializar cálculo SHA-256 en tiempo real
+      if (pNum === 4) {
+        initHashSimulator();
+      }
+    }
+
+    // =========================================================================
+    // 7. LABORATORIOS INTERACTIVOS POR FASE (INCLUYE XML EN VIVO Y HASH REAL)
+    // =========================================================================
+    function renderInteractiveLabHTML(pNum) {
+      const state = gameState.phases[pNum];
+
+      // LAB FASE 1: Cazador de Errores y Depuración en Tabla de Radicados
+      if (pNum === 1) {
+        return `
+          <div class="p-5 rounded-2xl bg-slate-950/90 border border-sena-green/35 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-mono font-bold text-sena-green">MINI-RETO PRÁCTICO • DEPURADOR DE RADICADOS SUCIOS</span>
+                <h4 class="text-base font-bold text-white">Detecta y Corrige los 3 Errores de Calidad de Datos</h4>
+              </div>
+              <span class="text-xs text-slate-400">Haz clic en las celdas defectuosas para normalizarlas</span>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs font-mono">
+                <thead>
+                  <tr class="bg-slate-900 text-slate-300 border-b border-slate-700">
+                    <th class="p-2.5">Radicado (PK)</th>
+                    <th class="p-2.5">Fecha ISO</th>
+                    <th class="p-2.5">Remitente</th>
+                    <th class="p-2.5">Tipología (Ac. 060)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-800">
+                  <tr>
+                    <td class="p-2.5 text-emerald-400">RAD-2026-001</td>
+                    <td class="p-2.5 text-slate-300">2026-11-20</td>
+                    <td class="p-2.5 text-slate-300">Logística Norte S.A.</td>
+                    <td class="p-2.5 text-slate-300">Recibida</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5">
+                      <button id="lab1-err1" onclick="fixLab1Cell(1)" class="${lab1Fixed[1] || state.labDone ? 'px-2 py-1 rounded bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-semibold' : 'px-2 py-1 rounded bg-rose-500/20 border border-rose-500/50 text-rose-300 hover:bg-rose-500/30 transition cursor-pointer'}">
+                        ${lab1Fixed[1] || state.labDone ? 'RAD-2026-002 ✓' : 'RAD-2026-001 (¡Duplicado!)'}
+                      </button>
+                    </td>
+                    <td class="p-2.5 text-slate-300">2026-11-21</td>
+                    <td class="p-2.5 text-slate-300">Bodegas del Sur</td>
+                    <td class="p-2.5 text-slate-300">Producida</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2.5 text-emerald-400">RAD-2026-003</td>
+                    <td class="p-2.5">
+                      <button id="lab1-err2" onclick="fixLab1Cell(2)" class="${lab1Fixed[2] || state.labDone ? 'px-2 py-1 rounded bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-semibold' : 'px-2 py-1 rounded bg-rose-500/20 border border-rose-500/50 text-rose-300 hover:bg-rose-500/30 transition cursor-pointer'}">
+                        ${lab1Fixed[2] || state.labDone ? '2026-11-22 ✓' : '22/nov/26 (¡Sin ISO!)'}
+                      </button>
+                    </td>
+                    <td class="p-2.5 text-slate-300">Talento Humano</td>
+                    <td class="p-2.5">
+                      <button id="lab1-err3" onclick="fixLab1Cell(3)" class="${lab1Fixed[3] || state.labDone ? 'px-2 py-1 rounded bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-semibold' : 'px-2 py-1 rounded bg-rose-500/20 border border-rose-500/50 text-rose-300 hover:bg-rose-500/30 transition cursor-pointer'}">
+                        ${lab1Fixed[3] || state.labDone ? 'Interna ✓' : 'Papelito Interno (¡Inválido!)'}
+                      </button>
+                    </td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div id="lab1-status" class="text-xs ${state.labDone ? 'text-emerald-400 font-bold' : 'text-slate-400'}">
+              ${state.labDone ? '✓ ¡Excelente! Has normalizado la Llave Primaria, la fecha ISO 8601 y la tipología oficial (+60 XP).' : 'Estado: 0 de 3 errores corregidos.'}
+            </div>
+          </div>
+        `;
+      }
+
+      // LAB FASE 2: Mapeador de Metadatos Dublin Core
+      if (pNum === 2) {
+        return `
+          <div class="p-5 rounded-2xl bg-slate-950/90 border border-cyan-500/35 space-y-4">
+            <div>
+              <span class="text-xs font-mono font-bold text-cyan-400">MINI-RETO PRÁCTICO • CATALOGACIÓN DUBLIN CORE</span>
+              <h4 class="text-base font-bold text-white">Asocia Cada Dato del Documento con su Etiqueta Dublin Core</h4>
+            </div>
+
+            <div class="grid sm:grid-cols-3 gap-3 text-xs">
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                <div class="text-slate-400">Dato: <strong class="text-white">"RAD-2026-0950"</strong></div>
+                <select id="dc-map-1" class="w-full p-2 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-mono">
+                  <option value="">-- Elige etiqueta --</option>
+                  <option value="dc:format">dc:format</option>
+                  <option value="dc:identifier" ${state.labDone ? 'selected' : ''}>dc:identifier</option>
+                  <option value="dc:date">dc:date</option>
+                </select>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                <div class="text-slate-400">Dato: <strong class="text-white">"Aduanas Colombia S.A."</strong></div>
+                <select id="dc-map-2" class="w-full p-2 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-mono">
+                  <option value="">-- Elige etiqueta --</option>
+                  <option value="dc:creator" ${state.labDone ? 'selected' : ''}>dc:creator</option>
+                  <option value="dc:language">dc:language</option>
+                  <option value="dc:type">dc:type</option>
+                </select>
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-900 border border-slate-800 space-y-2">
+                <div class="text-slate-400">Dato: <strong class="text-white">"application/pdf"</strong></div>
+                <select id="dc-map-3" class="w-full p-2 rounded-lg bg-slate-950 border border-slate-700 text-cyan-300 font-mono">
+                  <option value="">-- Elige etiqueta --</option>
+                  <option value="dc:subject">dc:subject</option>
+                  <option value="dc:title">dc:title</option>
+                  <option value="dc:format" ${state.labDone ? 'selected' : ''}>dc:format</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <button onclick="validateLab2DublinCore()" class="px-4 py-2 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold text-xs transition cursor-pointer">
+                Validar Mapeo Dublin Core
+              </button>
+              <span id="lab2-status" class="text-xs ${state.labDone ? 'text-emerald-400 font-bold' : 'text-slate-400'}">
+                ${state.labDone ? '✓ ¡Mapeo Dublin Core 100% correcto! (+60 XP)' : 'Selecciona las 3 etiquetas correctas y valida.'}
+              </span>
+            </div>
+          </div>
+        `;
+      }
+
+      // LAB FASE 3 (REFUERZO INTENSIVO): Constructor y Validador Sintáctico de Índice Electrónico XML en Vivo
+      if (pNum === 3) {
+        return `
+          <div class="p-5 rounded-2xl bg-slate-950/95 border-2 border-cyan-500/50 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[11px] font-bold">SIMULADOR XML EN VIVO • REFUERZO PRÁCTICO</span>
+                <h4 class="text-base sm:text-lg font-extrabold text-white mt-1">Constructor del Índice Electrónico de Expediente (XML)</h4>
+              </div>
+              <button onclick="resetXmlLabTemplate()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 cursor-pointer">
+                Restaurar Plantilla
+              </button>
+            </div>
+
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong>Tu Misión Técnica:</strong> El siguiente código XML del expediente <code class="text-cyan-300">EXP-2026-014</code> tiene <strong>2 errores intencionales</strong> que impiden su validación ante el AGN:
+              <br/>1) La etiqueta <code class="text-rose-300">&lt;asunto&gt;</code> no está cerrada correctamente con <code class="text-emerald-300">&lt;/asunto&gt;</code>.
+              <br/>2) El <code class="text-rose-300">&lt;folio_fin&gt;</code> del segundo documento dice <code class="text-rose-300">0</code> en lugar de <code class="text-emerald-300">5</code> (ya que inicia en folio 3 y tiene 3 páginas: 3, 4 y 5).
+              <br/><strong>¡Corrígelo directamente en el editor y presiona "Validar Estructura XML"!</strong>
+            </p>
+
+            <div class="grid lg:grid-cols-12 gap-4">
+              <div class="lg:col-span-7 space-y-2">
+                <label class="text-[11px] font-mono text-slate-400 block">EDITOR DE CÓDIGO XML (Editable):</label>
+                <textarea id="xml-live-editor" rows="15" class="w-full p-3.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none font-mono text-xs text-emerald-300 leading-relaxed">&lt;?xml version="1.0" encoding="UTF-8"?&gt;
+&lt;indice_electronico_expediente&gt;
+  &lt;cabecera_expediente&gt;
+    &lt;codigo_expediente&gt;EXP-2026-014&lt;/codigo_expediente&gt;
+    &lt;entidad&gt;Servicios Logisticos e Industriales S.A.S.&lt;/entidad&gt;
+  &lt;/cabecera_expediente&gt;
+  &lt;documento_indexado orden="1"&gt;
+    &lt;radicado&gt;RAD-2026-0101&lt;/radicado&gt;
+    &lt;asunto&gt;Derecho de Peticion Reclamo Carga&lt;asunto&gt;
+    &lt;folio_inicio&gt;1&lt;/folio_inicio&gt;
+    &lt;folio_fin&gt;2&lt;/folio_fin&gt;
+  &lt;/documento_indexado&gt;
+  &lt;documento_indexado orden="2"&gt;
+    &lt;radicado&gt;RAD-2026-0115&lt;/radicado&gt;
+    &lt;asunto&gt;Informe Tecnico de Bodega&lt;/asunto&gt;
+    &lt;folio_inicio&gt;3&lt;/folio_inicio&gt;
+    &lt;folio_fin&gt;0&lt;/folio_fin&gt;
+  &lt;/documento_indexado&gt;
+&lt;/indice_electronico_expediente&gt;</textarea>
+
+                <button onclick="validateLiveXML()" class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-cyan-500 to-sena-green text-slate-950 font-extrabold text-xs shadow-lg transition cursor-pointer">
+                  Validar Sintaxis y Foliación XML
+                </button>
+              </div>
+
+              <!-- Visor de Árbol Documental y Diagnóstico -->
+              <div class="lg:col-span-5 p-4 rounded-xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-3">
+                <div>
+                  <span class="text-[11px] font-mono font-bold text-amber-400 block mb-2">ANALIZADOR DE ÁRBOL XML (DOMParser):</span>
+                  <div id="xml-validator-output" class="text-xs text-slate-300 space-y-2 leading-relaxed">
+                    ${state.labDone
+                      ? '<div class="p-3 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 font-semibold">✓ XML Válido y Foliado Correctamente. ¡Dominas la sintaxis del Índice Electrónico (+60 XP)!</div>'
+                      : 'Haz clic en <strong>"Validar Sintaxis y Foliación XML"</strong> para que el motor analice tus etiquetas y verifique el expediente.'
+                    }
+                  </div>
+                </div>
+
+                <div class="p-3 rounded-lg bg-slate-950 border border-slate-800 text-[11px] text-slate-400 space-y-1">
+                  <div class="font-bold text-slate-200">Regla de Oro XML:</div>
+                  <div>• Apertura: <code class="text-cyan-300">&lt;etiqueta&gt;</code></div>
+                  <div>• Cierre: <code class="text-cyan-300">&lt;/etiqueta&gt;</code></div>
+                  <div>• Foliación continua: sin saltos ni ceros.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // LAB FASE 4 (REFUERZO INTENSIVO): Simulador Criptográfico Real SHA-256 (Web Crypto API)
+      if (pNum === 4) {
+        return `
+          <div class="p-5 rounded-2xl bg-slate-950/95 border-2 border-cyan-500/50 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-mono text-[11px] font-bold">LABORATORIO CRIPTOGRÁFICO REAL • SHA-256</span>
+                <h4 class="text-base sm:text-lg font-extrabold text-white mt-1">Simulador de Inmutabilidad y Efecto Avalancha</h4>
+              </div>
+              <button onclick="resetHashLab()" class="text-xs px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-600 cursor-pointer">
+                Restaurar Documento Original
+              </button>
+            </div>
+
+            <p class="text-xs text-slate-300 leading-relaxed">
+              <strong>Experimenta en vivo:</strong> Abajo tienes un registro radicado con su <strong>Huella Digital SHA-256 Original</strong> sellada al momento de ingresar al archivo.
+              <strong>Prueba cambiar una sola letra, un espacio o el valor del contrato</strong> en el cuadro editable y observa cómo el Hash recalculado cambia por completo (<em>Efecto Avalancha</em>). Luego certifica la prueba para completar el laboratorio.
+            </p>
+
+            <div class="grid lg:grid-cols-2 gap-4">
+              <!-- Documento Editable -->
+              <div class="space-y-2">
+                <label class="text-[11px] font-mono text-slate-400 block">CONTENIDO DEL REGISTRO DOCUMENTAL (Edita cualquier carácter):</label>
+                <textarea id="hash-input-editor" oninput="updateLiveHash()" rows="5" class="w-full p-3.5 rounded-xl bg-slate-900 border border-slate-700 focus:border-cyan-400 focus:outline-none font-mono text-xs text-white leading-relaxed">RAD-2026-0777 | 2026-11-28 | Cliente: Logística Global S.A. | Valor Aprobado: $15.000.000 COP | Estado: AUTORIZADO</textarea>
+                
+                <div class="flex flex-wrap gap-2">
+                  <button onclick="simulateTampering()" class="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/50 text-amber-300 font-bold text-xs transition cursor-pointer">
+                    ⚡ Simular Alteración ($15M → $95M)
+                  </button>
+                  <button onclick="completeHashLab()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-sena-green to-emerald-500 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                    ${state.labDone ? '✓ Prueba SHA-256 Certificada (+60 XP)' : 'Certificar Prueba de Integridad (+60 XP)'}
+                  </button>
+                </div>
+              </div>
+
+              <!-- Comparador de Huellas SHA-256 -->
+              <div class="p-4 rounded-xl bg-slate-900 border border-slate-800 space-y-3">
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 block">1. HUELLA SHA-256 ORIGINAL SELLADA (64 Caracteres):</span>
+                  <div id="hash-original-display" class="p-2.5 mt-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[11px] text-emerald-400 break-all select-all">
+                    Calculando...
+                  </div>
+                </div>
+
+                <div>
+                  <span class="text-[11px] font-mono text-slate-400 block">2. HUELLA SHA-256 ACTUAL EN TIEMPO REAL:</span>
+                  <div id="hash-current-display" class="p-2.5 mt-1 rounded-lg bg-slate-950 border border-slate-800 font-mono text-[11px] text-cyan-300 break-all select-all">
+                    Calculando...
+                  </div>
+                </div>
+
+                <div id="hash-integrity-banner" class="p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-2">
+                  <span>✓ DOCUMENTO ÍNTEGRO: Las huellas coinciden al 100% (Ley 527/1999).</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      // LAB FASE 5: Dashboard Gerencial Interactivo de Correspondencia con Barras Visuales
+      if (pNum === 5) {
+        return `
+          <div class="p-5 rounded-2xl bg-slate-950/90 border border-sena-green/35 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <span class="text-xs font-mono font-bold text-sena-green">DASHBOARD INTERACTIVO • ANALÍTICA ARCHIVÍSTICA</span>
+                <h4 class="text-base font-bold text-white">Tablero de Control — Servicios Logísticos e Industriales S.A.S.</h4>
+              </div>
+              <div class="flex flex-wrap gap-1.5">
+                <button onclick="updateDashboardFilter('ALL')" class="px-2.5 py-1 rounded-lg bg-sena-green text-slate-950 font-bold text-xs cursor-pointer">Todos (400)</button>
+                <button onclick="updateDashboardFilter('PQRSD')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">PQRSD (120)</button>
+                <button onclick="updateDashboardFilter('FACTURAS')" class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs cursor-pointer">Facturas (180)</button>
+              </div>
+            </div>
+
+            <div id="dashboard-kpi-grid" class="grid sm:grid-cols-3 gap-3">
+              <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                <div class="text-xs text-slate-400">Total Radicados Analizados</div>
+                <div class="text-2xl font-black text-white mt-1" id="kpi-total">400</div>
+                <div class="text-[11px] text-emerald-400 mt-1">100% con Llave Primaria PK</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                <div class="text-xs text-slate-400">Oportunidad de Respuesta (SLA)</div>
+                <div class="text-2xl font-black text-cyan-400 mt-1" id="kpi-sla">90.5%</div>
+                <div class="text-[11px] text-amber-400 mt-1" id="kpi-alert">Alerta: 28% retraso en Operaciones</div>
+              </div>
+              <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
+                <div class="text-xs text-slate-400">Expedientes XML + SHA-256</div>
+                <div class="text-2xl font-black text-sena-green mt-1" id="kpi-xml">95.0%</div>
+                <div class="text-[11px] text-slate-300 mt-1">Cumplimiento Acuerdo 003/2015</div>
+              </div>
+            </div>
+
+            <!-- Gráfico de Barras Visual de Desempeño por Tipología -->
+            <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3">
+              <div class="text-xs font-bold text-slate-300">Cumplimiento de Tiempos de Respuesta por Tipología Documental:</div>
+              <div class="space-y-2 text-xs">
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-slate-300">Memorandos Internos (100 docs)</span>
+                    <span class="font-mono text-emerald-400 font-bold">100% a tiempo</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden"><div class="h-full bg-emerald-400 rounded-full" style="width: 100%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-slate-300">Facturas de Proveedores (180 docs)</span>
+                    <span class="font-mono text-sena-green font-bold">98% a tiempo</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden"><div class="h-full bg-sena-green rounded-full" style="width: 98%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between mb-1">
+                    <span class="text-slate-300">Derechos de Petición / PQRSD (120 docs)</span>
+                    <span class="font-mono text-amber-400 font-bold">72% a tiempo (28% cuello de botella)</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-950 rounded-full overflow-hidden"><div class="h-full bg-amber-400 rounded-full" style="width: 72%"></div></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button onclick="completeLab5Dashboard()" class="px-4 py-2 rounded-xl bg-sena-green hover:bg-emerald-500 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                ${state.labDone ? '✓ Inspección Registrada (+60 XP)' : 'Registrar Inspección de Indicadores (+60 XP)'}
+              </button>
+              <span class="text-xs ${state.labDone ? 'text-emerald-400 font-bold' : 'text-slate-400'}">
+                ${state.labDone ? '✓ Análisis de indicadores completado (+60 XP).' : 'Explora los filtros del tablero y registra tu inspección.'}
+              </span>
+            </div>
+          </div>
+        `;
+      }
+
+      return '';
+    }
+
+    // =========================================================================
+    // 8. FUNCIONES DE INTERACCIÓN DE LOS LABORATORIOS
+    // =========================================================================
+    let lab1Fixed = { 1: false, 2: false, 3: false };
+
+    function fixLab1Cell(errNum) {
+      lab1Fixed[errNum] = true;
+      const btn = document.getElementById(`lab1-err${errNum}`);
+      if (btn) {
+        btn.className = 'px-2 py-1 rounded bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 font-semibold';
+        if (errNum === 1) btn.textContent = 'RAD-2026-002 ✓';
+        if (errNum === 2) btn.textContent = '2026-11-22 ✓';
+        if (errNum === 3) btn.textContent = 'Interna ✓';
+      }
+
+      const count = Object.values(lab1Fixed).filter(Boolean).length;
+      const statusEl = document.getElementById('lab1-status');
+      if (count < 3) {
+        statusEl.textContent = `Estado: ${count} de 3 errores corregidos. ¡Sigue así!`;
+      } else {
+        statusEl.className = 'text-xs text-emerald-400 font-bold';
+        statusEl.textContent = '✓ ¡Excelente! Has normalizado la Llave Primaria, la fecha ISO 8601 y la tipología oficial (+60 XP).';
+        if (!gameState.phases[1].labDone) {
+          gameState.phases[1].labDone = true;
+          saveState();
+          updateHUD();
+          renderPhaseMap();
+          showToast('¡Laboratorio Fase 1 completado! +60 XP', 'success');
+        }
+      }
+    }
+
+    function validateLab2DublinCore() {
+      const v1 = document.getElementById('dc-map-1').value;
+      const v2 = document.getElementById('dc-map-2').value;
+      const v3 = document.getElementById('dc-map-3').value;
+      const statusEl = document.getElementById('lab2-status');
+
+      if (v1 === 'dc:identifier' && v2 === 'dc:creator' && v3 === 'dc:format') {
+        statusEl.className = 'text-xs text-emerald-400 font-bold';
+        statusEl.textContent = '✓ ¡Mapeo Dublin Core 100% correcto! (+60 XP)';
+        if (!gameState.phases[2].labDone) {
+          gameState.phases[2].labDone = true;
+          saveState();
+          updateHUD();
+          renderPhaseMap();
+          showToast('¡Laboratorio Metadatos completado! +60 XP', 'success');
+        }
+      } else {
+        statusEl.className = 'text-xs text-amber-400 font-semibold';
+        statusEl.textContent = '⚠ Revisa alguna etiqueta: Radicado = dc:identifier | Remitente = dc:creator | PDF = dc:format.';
+        showToast('Revisa el mapeo de etiquetas Dublin Core', 'warning');
+      }
+    }
+
+    // Funciones Laboratorio XML (Fase 3)
+    function resetXmlLabTemplate() {
+      const editor = document.getElementById('xml-live-editor');
+      if (editor) {
+        editor.value = `<?xml version="1.0" encoding="UTF-8"?>
+<indice_electronico_expediente>
+  <cabecera_expediente>
+    <codigo_expediente>EXP-2026-014</codigo_expediente>
+    <entidad>Servicios Logisticos e Industriales S.A.S.</entidad>
+  </cabecera_expediente>
+  <documento_indexado orden="1">
+    <radicado>RAD-2026-0101</radicado>
+    <asunto>Derecho de Peticion Reclamo Carga<asunto>
+    <folio_inicio>1</folio_inicio>
+    <folio_fin>2</folio_fin>
+  </documento_indexado>
+  <documento_indexado orden="2">
+    <radicado>RAD-2026-0115</radicado>
+    <asunto>Informe Tecnico de Bodega</asunto>
+    <folio_inicio>3</folio_inicio>
+    <folio_fin>0</folio_fin>
+  </documento_indexado>
+</indice_electronico_expediente>`;
+      }
+    }
+
+    function validateLiveXML() {
+      const xmlText = document.getElementById('xml-live-editor').value;
+      const output = document.getElementById('xml-validator-output');
+
+      try {
+        const parser = new DOMParser();
+        const xmlDoc = parser.parseFromString(xmlText, 'application/xml');
+        const parseError = xmlDoc.querySelector('parsererror');
+
+        if (parseError) {
+          output.innerHTML = `
+            <div class="p-3 rounded-lg bg-rose-500/20 border border-rose-500/40 text-rose-200">
+              <strong>✗ Error de Sintaxis XML Detectado:</strong><br/>
+              Verifica que todas las etiquetas que abren tengan su cierre exacto con barra inclinada (ej. <code>&lt;/asunto&gt;</code>).
+            </div>
+          `;
+          showToast('Error de sintaxis en el código XML', 'error');
+          return;
+        }
+
+        // Validar foliación digital de los documentos
+        const docs = xmlDoc.querySelectorAll('documento_indexado');
+        let foliosOk = docs.length > 0;
+        docs.forEach((doc) => {
+          const fIni = parseInt(doc.querySelector('folio_inicio')?.textContent || '0', 10);
+          const fFin = parseInt(doc.querySelector('folio_fin')?.textContent || '0', 10);
+          if (fIni <= 0 || fFin < fIni) {
+            foliosOk = false;
+          }
+        });
+
+        if (!foliosOk) {
+          output.innerHTML = `
+            <div class="p-3 rounded-lg bg-amber-500/20 border border-amber-500/40 text-amber-200">
+              <strong>⚠ Sintaxis XML válida, pero hay error en la Foliación Digital:</strong><br/>
+              En el documento 2, <code>&lt;folio_fin&gt;</code> debe ser mayor o igual a <code>&lt;folio_inicio&gt;</code> (cambia el 0 por 5).
+            </div>
+          `;
+          showToast('Corrige el folio_fin del segundo documento', 'warning');
+          return;
+        }
+
+        output.innerHTML = `
+          <div class="p-3 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-emerald-200 space-y-1.5">
+            <div class="font-bold">✓ ¡ÍNDICE ELECTRÓNICO XML VÁLIDO!</div>
+            <div>• Estructura raíz verificada: <code>&lt;indice_electronico_expediente&gt;</code></div>
+            <div>• Documentos indexados: <strong>${docs.length}</strong></div>
+            <div>• Foliación digital continua verificada conforme al Acuerdo 003/2015 AGN.</div>
+          </div>
+        `;
+
+        if (!gameState.phases[3].labDone) {
+          gameState.phases[3].labDone = true;
+          saveState();
+          updateHUD();
+          renderPhaseMap();
+          showToast('¡Simulador XML superado con éxito! +60 XP', 'success');
+        }
+      } catch (err) {
+        output.innerHTML = `<div class="text-rose-400">Error procesando XML: ${err.message}</div>`;
+      }
+    }
+
+    // Funciones Laboratorio HASH SHA-256 Real (Fase 4)
+    const ORIGINAL_DOC_TEXT = 'RAD-2026-0777 | 2026-11-28 | Cliente: Logística Global S.A. | Valor Aprobado: $15.000.000 COP | Estado: AUTORIZADO';
+    let originalHashHex = '';
+
+    async function computeSHA256(message) {
+      const encoder = new TextEncoder();
+      const data = encoder.encode(message);
+      const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+      const hashArray = Array.from(new Uint8Array(hashBuffer));
+      return hashArray.map(b => b.toString(16).padStart(2, '0')).join('').toUpperCase();
+    }
+
+    async function initHashSimulator() {
+      originalHashHex = await computeSHA256(ORIGINAL_DOC_TEXT);
+      const origEl = document.getElementById('hash-original-display');
+      if (origEl) origEl.textContent = originalHashHex;
+      await updateLiveHash();
+    }
+
+    async function updateLiveHash() {
+      const inputEl = document.getElementById('hash-input-editor');
+      const currEl = document.getElementById('hash-current-display');
+      const bannerEl = document.getElementById('hash-integrity-banner');
+      if (!inputEl || !currEl || !bannerEl) return;
+
+      const currentText = inputEl.value;
+      const currentHash = await computeSHA256(currentText);
+      currEl.textContent = currentHash;
+
+      if (currentHash === originalHashHex) {
+        currEl.className = 'p-2.5 mt-1 rounded-lg bg-slate-950 border border-emerald-500/40 font-mono text-[11px] text-emerald-400 break-all select-all';
+        bannerEl.className = 'p-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center gap-2';
+        bannerEl.innerHTML = '<span>✓ DOCUMENTO ÍNTEGRO: Las 64 cifras hexadecimales coinciden al 100% (Ley 527/1999).</span>';
+      } else {
+        currEl.className = 'p-2.5 mt-1 rounded-lg bg-slate-950 border border-rose-500/50 font-mono text-[11px] text-rose-400 break-all select-all';
+        bannerEl.className = 'p-3 rounded-xl bg-rose-500/20 border border-rose-500/50 text-rose-200 text-xs font-bold flex items-center gap-2';
+        bannerEl.innerHTML = '<span>🚨 ALERTA DE INTEGRIDAD VIOLADA: ¡Efecto Avalancha detectado! El documento fue alterado.</span>';
+      }
+    }
+
+    function simulateTampering() {
+      const inputEl = document.getElementById('hash-input-editor');
+      if (inputEl) {
+        inputEl.value = inputEl.value.replace('$15.000.000', '$95.000.000');
+        updateLiveHash();
+        showToast('Se alteró un solo dígito ($15M → $95M). ¡Observa el cambio total en el Hash!', 'warning');
+      }
+    }
+
+    function resetHashLab() {
+      const inputEl = document.getElementById('hash-input-editor');
+      if (inputEl) {
+        inputEl.value = ORIGINAL_DOC_TEXT;
+        updateLiveHash();
+      }
+    }
+
+    function completeHashLab() {
+      if (!gameState.phases[4].labDone) {
+        gameState.phases[4].labDone = true;
+        saveState();
+        updateHUD();
+        renderPhaseMap();
+        renderWorkspace();
+        showToast('¡Laboratorio Criptográfico SHA-256 completado! +60 XP', 'success');
+      } else {
+        showToast('Este laboratorio ya fue certificado (+60 XP).', 'info');
+      }
+    }
+
+    // Funciones Dashboard Fase 5
+    function updateDashboardFilter(filter) {
+      const totalEl = document.getElementById('kpi-total');
+      const slaEl = document.getElementById('kpi-sla');
+      const alertEl = document.getElementById('kpi-alert');
+      if (!totalEl) return;
+
+      if (filter === 'ALL') {
+        totalEl.textContent = '400';
+        slaEl.textContent = '90.5%';
+        alertEl.textContent = 'Alerta: 28% retraso en Operaciones';
+      } else if (filter === 'PQRSD') {
+        totalEl.textContent = '120';
+        slaEl.textContent = '72.0%';
+        alertEl.textContent = 'Crítico: 34 PQRSD vencidos en Operaciones';
+      } else if (filter === 'FACTURAS') {
+        totalEl.textContent = '180';
+        slaEl.textContent = '98.0%';
+        alertEl.textContent = 'Óptimo: Flujo contable normalizado';
+      }
+    }
+
+    function completeLab5Dashboard() {
+      if (!gameState.phases[5].labDone) {
+        gameState.phases[5].labDone = true;
+        saveState();
+        updateHUD();
+        renderPhaseMap();
+        renderWorkspace();
+        showToast('¡Inspección de Dashboard Gerencial registrada! +60 XP', 'success');
+      }
+    }
+
+    // =========================================================================
+    // 9. INTERACCIONES DE PROMPTS (ETAPA B) Y EVALUACIÓN (ETAPA C)
+    // =========================================================================
+    function copyPhasePrompt(pNum) {
+      const textarea = document.getElementById(`prompt-text-${pNum}`);
+      if (!textarea) return;
+      textarea.select();
+      textarea.setSelectionRange(0, 99999);
+      try {
+        document.execCommand('copy');
+        showToast('Prompt copiado al portapapeles. ¡Pégalo en Gemini, ChatGPT o Claude!', 'success');
+      } catch (err) {
+        showToast('Selecciona el texto y presiona Ctrl+C para copiar.', 'warning');
+      }
+    }
+
+    function togglePromptCheck(pNum, idx, checked) {
+      gameState.phases[pNum].promptChecklist[idx] = checked;
+      saveState();
+    }
+
+    function claimPromptXP(pNum) {
+      const checks = gameState.phases[pNum].promptChecklist;
+      if (!checks.every(Boolean)) {
+        showToast('Marca las 3 casillas de verificación después de probar el prompt en la IA.', 'warning');
+        return;
+      }
+      if (!gameState.phases[pNum].promptClaimed) {
+        gameState.phases[pNum].promptClaimed = true;
+        saveState();
+        updateHUD();
+        renderPhaseMap();
+        renderWorkspace();
+        showToast(`¡Auditoría de IA de Fase ${pNum} validada! +40 XP`, 'success');
+      }
+    }
+
+    function selectQuizOption(pNum, qIdx, oIdx) {
+      if (gameState.phases[pNum].quizSubmitted) return;
+      gameState.phases[pNum].quizAnswers[qIdx] = oIdx;
+      saveState();
+      renderWorkspace();
+    }
+
+    function submitPhaseQuiz(pNum) {
+      const data = PHASES_DATA[pNum];
+      const state = gameState.phases[pNum];
+
+      if (Object.keys(state.quizAnswers).length < data.quiz.length) {
+        showToast('Responde las 4 preguntas de verificación antes de calificar.', 'warning');
+        return;
+      }
+
+      let score = 0;
+      data.quiz.forEach((q, idx) => {
+        if (state.quizAnswers[idx] === q.correct) score++;
+      });
+
+      state.quizScore = score;
+      state.quizSubmitted = true;
+      saveState();
+      updateHUD();
+      renderPhaseMap();
+      renderWorkspace();
+
+      if (score >= 3) {
+        showToast(`¡Excelente! Obtuviste ${score}/4 aciertos (+${score * 25} XP). Insignia desbloqueada.`, 'success');
+      } else {
+        showToast(`Obtuviste ${score}/4 aciertos. Revisa la retroalimentación y refuerza tus respuestas.`, 'warning');
+      }
+    }
+
+    function retryPhaseQuiz(pNum) {
+      gameState.phases[pNum].quizAnswers = {};
+      gameState.phases[pNum].quizSubmitted = false;
+      gameState.phases[pNum].quizScore = 0;
+      saveState();
+      updateHUD();
+      renderPhaseMap();
+      renderWorkspace();
+      showToast('Evaluación reiniciada. ¡Aplica lo aprendido!', 'info');
+    }
+
+    // =========================================================================
+    // 10. VISTA DE CERTIFICACIÓN FINAL Y GENERADOR DE DIPLOMA PNG / PDF
+    // =========================================================================
+    function renderCertificateView(container) {
+      const m = calculateMetrics();
+      // Bloqueo estricto: es obligatorio completar las 5 fases (5/5) para habilitar el certificado
+      const canCertify = m.completedPhases === 5;
+      const progressPct = Math.round((m.completedPhases / 5) * 100);
+
+      container.innerHTML = `
+        <div class="glass-amber-glow rounded-3xl p-6 sm:p-10 space-y-8">
+          <div class="text-center max-w-2xl mx-auto space-y-3">
+            <span class="px-3 py-1 rounded-full text-xs font-extrabold bg-amber-500/20 text-amber-300 border border-amber-500/40">
+              CERTIFICACIÓN DE DESEMPEÑO • SENA ARCHIQUEST 4.0
+            </span>
+            <h2 class="text-2xl sm:text-4xl font-black text-white">Generador de Certificado Digital</h2>
+            <p class="text-sm text-slate-300">
+              Has acumulado <strong class="text-sena-green">${m.totalXP} XP</strong> con <strong class="text-amber-300">${m.completedPhases} de 5 fases completadas</strong>
+              ${m.level > 0 ? `(Nivel Alcanzado: <strong>${m.rank}</strong>)` : '(Completa la Fase 1 para alcanzar el Nivel 1)'}.
+            </p>
+          </div>
+
+          ${!canCertify ? `
+            <div class="max-w-3xl mx-auto p-6 sm:p-8 rounded-2xl bg-slate-900/95 border border-amber-500/40 space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 text-amber-400 font-extrabold text-base">
+                  <svg class="w-6 h-6 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+                  </svg>
+                  <span>Certificado Bloqueado — Completa las 5 Fases</span>
+                </div>
+                <span class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-500/40 text-amber-300 font-mono text-xs font-bold">
+                  Progreso de Certificación: ${m.completedPhases} de 5 fases completadas (${progressPct}%)
+                </span>
+              </div>
+
+              <!-- Barra de progreso de certificación -->
+              <div class="w-full h-3 bg-slate-950 rounded-full overflow-hidden border border-slate-800 p-0.5">
+                <div class="h-full rounded-full bg-gradient-to-r from-amber-500 via-sena-green to-emerald-400 transition-all duration-500" style="width: ${progressPct}%"></div>
+              </div>
+
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Para emitir tu Certificado Oficial como <strong>Nivel 5 — Especialista en Sistematización Archivística</strong> debes aprobar al 100% cada una de las 5 fases (Laboratorio Práctico + Auditoría de Prompt IA + Evaluación con mínimo 3/4 aciertos):
+              </p>
+
+              <!-- Lista detallada de fases aprobadas vs pendientes -->
+              <div class="space-y-2.5">
+                ${[1, 2, 3, 4, 5].map(i => {
+                  const done = isPhaseCompleted(i);
+                  const ph = gameState.phases[i];
+                  return `
+                    <div class="p-3.5 rounded-xl border flex flex-wrap items-center justify-between gap-3 ${
+                      done
+                        ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200'
+                        : 'bg-slate-950/90 border-slate-800 text-slate-300'
+                    }">
+                      <div class="space-y-0.5">
+                        <div class="text-xs sm:text-sm font-bold flex items-center gap-2">
+                          <span>${done ? '✅' : '⏳'}</span>
+                          <span>Fase ${i}: ${PHASES_DATA[i].shortTitle}</span>
+                        </div>
+                        <div class="text-[11px] font-mono text-slate-400 pl-6">
+                          Lab: ${ph.labDone ? '✓' : 'Pendiente'} • Prompt IA: ${ph.promptClaimed ? '✓' : 'Pendiente'} • Quiz: ${ph.quizSubmitted ? `${ph.quizScore}/4` : 'Pendiente'}
+                        </div>
+                      </div>
+                      ${done ? `
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 text-emerald-300 font-mono text-[11px] font-bold">
+                          NIVEL ${i} COMPLETADO
+                        </span>
+                      ` : `
+                        <button onclick="jumpToPhase('${i}')" class="px-3.5 py-1.5 rounded-lg bg-sena-green hover:bg-emerald-500 text-slate-950 font-extrabold text-xs transition cursor-pointer">
+                          Completar Fase ${i} →
+                        </button>
+                      `}
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Formulario visualmente bloqueado hasta completar 5/5 -->
+              <div class="p-4 rounded-xl bg-slate-950/70 border border-slate-800 opacity-60 space-y-3 select-none">
+                <div class="text-xs font-bold text-slate-400">Formulario de Emisión (Se desbloquea al alcanzar 5/5 fases):</div>
+                <div class="grid sm:grid-cols-3 gap-3">
+                  <input type="text" disabled placeholder="Nombre Completo del Aprendiz" class="sm:col-span-2 px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-500 cursor-not-allowed" />
+                  <input type="text" disabled placeholder="Ficha SENA (Ej. 3411298)" class="px-3 py-2 rounded-lg bg-slate-900 border border-slate-800 text-xs text-slate-500 cursor-not-allowed" />
+                </div>
+                <button disabled class="w-full py-2.5 px-4 rounded-xl bg-slate-800 text-slate-500 font-bold text-xs cursor-not-allowed">
+                  🔒 Generar Certificado Oficial (Requiere 5/5 Fases Completadas)
+                </button>
+              </div>
+            </div>
+          ` : `
+            <!-- Formulario de Datos del Aprendiz (Desbloqueado al 100% con 5/5 Fases) -->
+            <div class="max-w-2xl mx-auto p-6 rounded-2xl bg-slate-900/90 border border-emerald-500/40 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+                <span class="font-bold text-emerald-400">✓ ¡Ruta 100% Completada! (5/5 Fases Aprobadas)</span>
+                <span class="font-mono text-amber-300 font-bold">Nivel 5 — Especialista en Sistematización Archivística</span>
+              </div>
+              <div class="grid sm:grid-cols-3 gap-4">
+                <div class="sm:col-span-2">
+                  <label class="block text-xs font-bold text-slate-300 mb-1.5">Nombre Completo del Aprendiz SENA *</label>
+                  <input type="text" id="cert-name-input" value="${gameState.apprenticeName}" placeholder="Ej. Laura Camila Martínez Gómez" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-300 mb-1.5">Número de Ficha (Opcional)</label>
+                  <input type="text" id="cert-ficha-input" value="${gameState.apprenticeFicha}" placeholder="Ej. 3411298" class="w-full px-4 py-2.5 rounded-xl bg-slate-950 border border-slate-700 focus:border-amber-400 focus:outline-none text-sm text-white font-mono" />
+                </div>
+              </div>
+              <button onclick="generateCertificatePreview()" class="w-full py-3 px-6 rounded-xl bg-gradient-to-r from-amber-500 via-yellow-400 to-sena-green text-slate-950 font-extrabold text-sm shadow-lg transition cursor-pointer">
+                Generar y Actualizar Mi Certificado Oficial
+              </button>
+            </div>
+
+            <!-- VISTA PREVIA DEL CERTIFICADO OFICIAL -->
+            <div id="certificate-printable" class="max-w-4xl mx-auto p-6 sm:p-10 rounded-3xl bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 border-2 border-amber-400/70 shadow-2xl relative overflow-hidden space-y-6">
+              <div class="absolute top-0 right-0 w-64 h-64 bg-sena-green/10 rounded-full blur-3xl pointer-events-none"></div>
+              <div class="absolute bottom-0 left-0 w-64 h-64 bg-amber-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+              <!-- Cabecera Institucional -->
+              <div class="flex flex-col sm:flex-row items-center justify-between gap-4 border-b border-slate-800 pb-5 relative z-10">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-sena-green flex items-center justify-center text-slate-950 font-black text-xl">
+                    SENA
+                  </div>
+                  <div class="text-left">
+                    <div class="text-xs font-bold uppercase tracking-widest text-sena-green">Servicio Nacional de Aprendizaje</div>
+                    <div class="text-sm font-extrabold text-white">Técnico en Asistencia en Organización de Archivos (Cód. 134400 v2)</div>
+                  </div>
+                </div>
+                <div class="text-center sm:text-right font-mono text-xs">
+                  <div class="text-amber-400 font-bold">CERTIFICADO VERIFICADO</div>
+                  <div class="text-slate-400">ID Sesión: <span class="text-cyan-300">${currentSessionToken}</span></div>
+                </div>
+              </div>
+
+              <!-- Cuerpo del Diploma -->
+              <div class="text-center space-y-3 py-2 relative z-10">
+                <p class="text-xs uppercase tracking-[0.2em] text-slate-400">Se otorga el presente reconocimiento académico a:</p>
+                <h3 id="cert-display-name" class="text-2xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-r from-white via-amber-200 to-emerald-300">
+                  ${gameState.apprenticeName || 'APRENDIZ SENA DESTACADO'}
+                </h3>
+                <p class="text-xs font-mono text-slate-400" id="cert-display-ficha">
+                  ${gameState.apprenticeFicha ? `Ficha de Caracterización: ${gameState.apprenticeFicha} • ` : ''}Proyecto Formativo Cód. 2562026
+                </p>
+                <div class="inline-block px-4 py-1.5 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 font-extrabold text-xs sm:text-sm">
+                  Nivel 5 — Especialista en Sistematización Archivística (5/5 Fases Completadas)
+                </div>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-2xl mx-auto leading-relaxed pt-2">
+                  Por haber superado satisfactoriamente las <strong>5 fases</strong> de la ruta gamificada <strong>SENA ArchiQuest 4.0</strong> correspondiente a la Competencia Técnica <strong>220501114 — Sistematizar datos masivos de acuerdo con métodos de analítica y herramientas tecnológicas</strong>, demostrando dominio práctico en bases de datos documentales, metadatos Dublin Core / ISO 23081, estructuración de <strong>Índices Electrónicos en XML (Acuerdo 003/2015 AGN)</strong> y aseguramiento de integridad criptográfica mediante <strong>Huella Digital HASH SHA-256 (Ley 527/1999)</strong>.
+                </p>
+              </div>
+
+              <!-- Métricas y Desglose por Fases -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 relative z-10">
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-center">
+                  <div class="text-[11px] text-slate-400">Experiencia Total</div>
+                  <div class="text-xl font-black text-sena-green">${m.totalXP} / 1000 XP</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-center">
+                  <div class="text-[11px] text-slate-400">Nivel Completado</div>
+                  <div class="text-sm sm:text-base font-black text-amber-400 mt-0.5">Nivel ${m.level}</div>
+                  <div class="text-[10px] text-amber-200/80 leading-tight">Especialista en Sistematización</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-center">
+                  <div class="text-[11px] text-slate-400">Fases Superadas</div>
+                  <div class="text-xl font-black text-cyan-400">${m.completedPhases} de 5</div>
+                </div>
+                <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 text-center">
+                  <div class="text-[11px] text-slate-400">Fecha de Emisión</div>
+                  <div class="text-sm font-bold text-white mt-1">${new Date().toLocaleDateString('es-CO')}</div>
+                </div>
+              </div>
+
+              <!-- Desglose de competencias por fase -->
+              <div class="grid sm:grid-cols-5 gap-2 text-[11px] relative z-10">
+                ${[1, 2, 3, 4, 5].map(i => {
+                  const done = isPhaseCompleted(i);
+                  return `
+                    <div class="p-2.5 rounded-xl border ${done ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-200' : 'bg-slate-950/60 border-slate-800 text-slate-500'}">
+                      <div class="font-bold">Fase ${i}: ${PHASES_DATA[i].shortTitle}</div>
+                      <div class="font-mono mt-0.5">${done ? '✓ APROBADA' : 'Pendiente'}</div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+
+            <!-- Botones de Descarga, Impresión y Reinicio -->
+            <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button onclick="downloadCertificatePNG()" class="px-5 py-3 rounded-xl bg-sena-green hover:bg-emerald-500 text-slate-950 font-extrabold text-sm shadow-lg transition cursor-pointer flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                <span>Descargar Certificado PNG</span>
+              </button>
+              <button onclick="window.print()" class="px-5 py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white border border-slate-600 font-bold text-sm transition cursor-pointer flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                <span>Imprimir / Guardar PDF</span>
+              </button>
+              <button onclick="openResetModal()" class="px-5 py-3 rounded-xl bg-rose-600/20 hover:bg-rose-600/30 text-rose-300 border border-rose-500/40 font-bold text-sm transition cursor-pointer">
+                Jugar de Nuevo (Nueva Sesión)
+              </button>
+            </div>
+          `}
+        </div>
+      `;
+    }
+
+    function generateCertificatePreview() {
+      const m = calculateMetrics();
+      if (m.completedPhases < 5) {
+        showToast('Debes completar las 5 fases (5/5) antes de generar tu certificado.', 'warning');
+        return;
+      }
+      const nameInput = document.getElementById('cert-name-input');
+      const fichaInput = document.getElementById('cert-ficha-input');
+      if (!nameInput || !nameInput.value.trim()) {
+        showToast('Por favor escribe tu nombre completo para generar el certificado.', 'warning');
+        return;
+      }
+      gameState.apprenticeName = nameInput.value.trim().toUpperCase();
+      gameState.apprenticeFicha = fichaInput ? fichaInput.value.trim() : '';
+      saveState();
+      renderWorkspace();
+      showToast('¡Certificado Nivel 5 actualizado con tu nombre oficial!', 'success');
+    }
+
+    // Exportar Certificado en alta calidad usando HTML5 Canvas nativo
+    function downloadCertificatePNG() {
+      const m = calculateMetrics();
+      if (m.completedPhases < 5) {
+        showToast('Completa las 5 fases antes de descargar el certificado.', 'warning');
+        return;
+      }
+      const name = (gameState.apprenticeName || '').trim();
+      if (!name) {
+        showToast('Ingresa tu nombre completo y presiona "Generar y Actualizar" primero.', 'warning');
+        return;
+      }
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 1400;
+      canvas.height = 920;
+      const ctx = canvas.getContext('2d');
+
+      // Fondo oscuro elegante
+      const grad = ctx.createLinearGradient(0, 0, 1400, 920);
+      grad.addColorStop(0, '#070B14');
+      grad.addColorStop(0.5, '#0F172A');
+      grad.addColorStop(1, '#070B14');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 1400, 920);
+
+      // Marco dorado/verde
+      ctx.strokeStyle = '#39A900';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(32, 32, 1336, 856);
+      ctx.strokeStyle = '#F59E0B';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(48, 48, 1304, 824);
+
+      // Textos institucionales
+      ctx.fillStyle = '#39A900';
+      ctx.font = 'bold 26px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('SERVICIO NACIONAL DE APRENDIZAJE — SENA', 700, 120);
+
+      ctx.fillStyle = '#94A3B8';
+      ctx.font = '600 20px Inter, sans-serif';
+      ctx.fillText('Técnico en Asistencia en Organización de Archivos (Cód. 134400 v2) • Proyecto Cód. 2562026', 700, 156);
+
+      ctx.fillStyle = '#F59E0B';
+      ctx.font = '800 36px Inter, sans-serif';
+      ctx.fillText('CERTIFICADO DE DESEMPEÑO ARCHIQUEST 4.0', 700, 222);
+
+      ctx.fillStyle = '#CBD5E1';
+      ctx.font = '400 20px Inter, sans-serif';
+      ctx.fillText('Se certifica que el/la aprendiz:', 700, 278);
+
+      // Nombre del aprendiz
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 46px Inter, sans-serif';
+      ctx.fillText(name, 700, 342);
+
+      // Título exacto del Nivel 5 completado
+      ctx.fillStyle = '#FBBF24';
+      ctx.font = 'bold 22px Inter, sans-serif';
+      ctx.fillText('Nivel 5 — Especialista en Sistematización Archivística (5/5 Fases Completadas)', 700, 386);
+
+      // Línea divisoria
+      ctx.strokeStyle = '#334155';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(280, 412);
+      ctx.lineTo(1120, 412);
+      ctx.stroke();
+
+      // Descripción competencia
+      ctx.fillStyle = '#E2E8F0';
+      ctx.font = '500 19px Inter, sans-serif';
+      ctx.fillText('Aprobó las 5 fases de la Competencia 220501114: Sistematización de Datos Masivos,', 700, 456);
+      ctx.fillText('incluyendo los módulos reforzados de Índice Electrónico XML (Acuerdo 003/2015 AGN)', 700, 488);
+      ctx.fillText('y Seguridad e Inmutabilidad Criptográfica HASH SHA-256 (Ley 527 de 1999).', 700, 520);
+
+      // Cajas de estadísticas
+      const stats = [
+        { label: 'PUNTOS XP TOTALES', val: `${m.totalXP} / 1000 XP`, color: '#39A900' },
+        { label: 'NIVEL COMPLETADO', val: `NIVEL ${m.level}`, color: '#F59E0B' },
+        { label: 'FASES COMPLETADAS', val: `${m.completedPhases} DE 5`, color: '#06B6D4' }
+      ];
+
+      stats.forEach((st, idx) => {
+        const boxX = 210 + idx * 340;
+        ctx.fillStyle = '#1E293B';
+        ctx.fillRect(boxX, 570, 300, 120);
+        ctx.strokeStyle = st.color;
+        ctx.lineWidth = 2;
+        ctx.strokeRect(boxX, 570, 300, 120);
+
+        ctx.fillStyle = '#94A3B8';
+        ctx.font = 'bold 15px Inter, sans-serif';
+        ctx.fillText(st.label, boxX + 150, 610);
+
+        ctx.fillStyle = st.color;
+        ctx.font = '900 30px Inter, sans-serif';
+        ctx.fillText(st.val, boxX + 150, 657);
+      });
+
+      // Pie de verificación
+      ctx.fillStyle = '#64748B';
+      ctx.font = '16px monospace';
+      const fichaText = gameState.apprenticeFicha ? `Ficha: ${gameState.apprenticeFicha} | ` : '';
+      ctx.fillText(`${fichaText}Token de Sesión Única: ${currentSessionToken} | Fecha: ${new Date().toLocaleDateString('es-CO')}`, 700, 775);
+      ctx.fillText('Empresa Simulada: Servicios Logísticos e Industriales S.A.S. — Validación Digital SENA', 700, 810);
+
+      const link = document.createElement('a');
+      link.download = `Certificado_SENA_ArchiQuest_${name.replace(/\s+/g, '_')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('¡Certificado PNG Nivel 5 descargado exitosamente!', 'success');
+    }
+
+    // =========================================================================
+    // 11. SISTEMA DE NOTIFICACIONES VISUALES (TOASTS)
+    // =========================================================================
+    function showToast(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+
+      const colors = {
+        success: 'bg-emerald-950/95 border-emerald-500 text-emerald-200',
+        warning: 'bg-amber-950/95 border-amber-500 text-amber-200',
+        error: 'bg-rose-950/95 border-rose-500 text-rose-200',
+        info: 'bg-slate-900/95 border-cyan-500 text-cyan-200'
+      };
+
+      toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-xl text-xs font-semibold flex items-center justify-between gap-3 transition-all duration-300 ${colors[type] || colors.info}`;
+      toast.innerHTML = `
+        <span>${message}</span>
+        <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white font-bold cursor-pointer">✕</button>
+      `;
+
+      container.appendChild(toast);
+      setTimeout(() => {
+        if (toast.parentElement) toast.remove();
+      }, 4500);
+    }
+
+    // =========================================================================
+    // 12. INICIALIZACIÓN AL CARGAR LA PÁGINA
+    // =========================================================================
+    window.addEventListener('DOMContentLoaded', () => {
+      updateHUD();
+      renderPhaseMap();
+      renderWorkspace();
+    });
+  </script>
+</body>
+</html>
